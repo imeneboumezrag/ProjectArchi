@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Ouedkniss</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-teal-50 min-h-screen py-8 px-4">
+
+<div class="max-w-6xl mx-auto">
+    <!-- Card with Image Split -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row">
+
+        <!-- Left: Image (Hidden on mobile) -->
+        <div class="hidden md:block md:w-1/2 relative">
+            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800"
+                 alt="Shopping"
+                 class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-teal-500/20"></div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="w-full md:w-1/2 p-8 md:p-12">
+
+            <!-- Header -->
+            <div class="mb-8">
+                <div class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-blue-500 to-teal-500 rounded-xl mb-4">
+                    <i class="fas fa-shopping-bag text-white text-lg"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-900">Create account</h1>
+                <p class="text-gray-500 text-sm mt-1">Join Ouedkniss today</p>
+            </div>
+
+            <!-- Success Message -->
+            <div th:if="${successMessage}"
+                 class="bg-teal-50 border-l-4 border-teal-400 text-teal-800 p-4 mb-6 rounded-lg">
+                <span th:text="${successMessage}" class="text-sm"></span>
+            </div>
+
+            <!-- Error Message -->
+            <div th:if="${errorMessage}"
+                 class="bg-red-50 border-l-4 border-red-400 text-red-800 p-4 mb-6 rounded-lg">
+                <span th:text="${errorMessage}" class="text-sm"></span>
+            </div>
+
+            <!-- Signup Form -->
+            <form th:action="@{/auth/signup}"
+                  th:object="${client}"
+                  method="post"
+                  class="space-y-5">
+
+                <!-- Username -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Username
+                    </label>
+                    <input type="text"
+                           th:field="*{userName}"
+                           placeholder="Choose a username"
+                           class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition">
+                </div>
+
+                <!-- Full Name (Full Width) -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Full Name
+                    </label>
+                    <input type="text"
+                           th:field="*{fullName}"
+                           placeholder="Your full name"
+                           class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition">
+                    <p class="text-xs text-gray-500 mt-1">Not public</p>
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Email address
+                    </label>
+                    <input type="email"
+                           th:field="*{email}"
+                           placeholder="you@example.com"
+                           class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition">
+                </div>
+
+                <!-- Phone Number + Wilaya (Same Line on Desktop) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Phone Number -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Phone Number
+                        </label>
+                        <input type="text"
+                               th:field="*{phoneNumber}"
+                               placeholder="+213 5XX XX XX XX"
+                               class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition">
+                        <p class="text-xs text-gray-500 mt-1">Optional</p>
+                    </div>
+
+                    <!-- Wilaya -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Wilaya
+                        </label>
+                        <select id="wilaya"
+                                name="wilaya"
+                                th:field="*{wilaya}"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition bg-white">
+                            <option value="" disabled selected>Select wilaya</option>
+                        </select>
+                        <p class="text-xs text-gray-500 mt-1">Optional</p>
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Password
+                    </label>
+                    <input type="password"
+                           th:field="*{password}"
+                           placeholder="Create a password"
+                           class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition">
+                </div>
+
+                <!-- Confirm Password -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Confirm Password
+                    </label>
+                    <input type="password"
+                           th:field="*{confirmPassword}"
+                           placeholder="Confirm your password"
+                           class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition">
+                </div>
+
+                <!-- Accept Terms -->
+                <div class="flex items-start">
+                    <input type="checkbox"
+                           th:field="*{acceptTerms}"
+                           id="acceptTerms"
+                           required
+                           class="w-4 h-4 text-teal-600 border-gray-300 rounded focus:ring-teal-500 mt-1">
+                    <label for="acceptTerms" class="ml-2 text-sm text-gray-600">
+                        I agree to the <a href="/terms" class="text-teal-600 hover:text-teal-700 font-medium">Terms and Conditions</a>
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit"
+                        class="w-full bg-gradient-to-r from-blue-500 to-teal-500 text-white font-semibold py-3 px-4 rounded-xl hover:from-blue-600 hover:to-teal-600 transition-all shadow-md hover:shadow-lg">
+                    Create account
+                </button>
+
+                <!-- Login Link -->
+                <p class="text-center text-sm text-gray-600 mt-6">
+                    Already have an account?
+                    <a href="/login" class="text-teal-600 hover:text-teal-700 font-medium">Log in</a>
+                </p>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- Wilaya Dropdown Script -->
+<script>
+    const wilayas = [
+        "Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa","Biskra","Béchar",
+        "Blida","Bouira","Tamanrasset","Tébessa","Tlemcen","Tiaret","Tizi Ouzou","Algiers",
+        "Djelfa","Jijel","Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma","Constantine",
+        "Médéa","Mostaganem","M'Sila","Mascara","Ouargla","Oran","El Bayadh","Illizi",
+        "Bordj Bou Arreridj","Boumerdès","El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela",
+        "Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma","Aïn Témouchent","Ghardaïa","Relizane",
+        "Timimoun","Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès","In Salah","In Guezzam","Touggourt"
+    ];
+
+    const select = document.getElementById('wilaya');
+    wilayas.forEach(w => {
+        let opt = document.createElement('option');
+        opt.value = w;
+        opt.text = w;
+        select.add(opt);
+    });
+</script>
+
+</body>
+</html>

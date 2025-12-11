@@ -3,29 +3,28 @@ package org.example.project.entity;
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
-import lombok.experimental.SuperBuilder;
+import jakarta.persistence.Transient;
+import org.example.project.entity.enums.AuthProvider;
 import org.example.project.entity.enums.UserRole;
+
+import java.time.LocalDateTime;
 
 @Entity
 @DiscriminatorValue("CLIENT")
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-@EqualsAndHashCode(callSuper = true)
-@SuperBuilder
 public class Client extends User {
+
     @Column(length = 50)
     private String wilaya;
+    @Transient
+    private String confirmPassword;
 
+    @Transient
+    private boolean acceptTerms;
     @Column
     private Integer rating; // optional, can be null
 
     @Column(nullable = false)
-    private Integer totalAnounce = 0;
+    private Integer totalAnounces = 0;
 
     @Column(nullable = false)
     private Boolean emailVerified = false;
@@ -33,8 +32,87 @@ public class Client extends User {
     @Column(nullable = false)
     private Boolean phoneVerified = false;
 
+    // Constructors
+    public Client() {
+        super();
+    }
+
+    public Client(Long id, String fullName, String userName, String email, String phoneNumber, String password,
+                  AuthProvider authProvider, String providerId, Boolean enabled, Boolean locked, String profileImageUrl,
+                  LocalDateTime createdAt, LocalDateTime updatedAt,
+                  String wilaya, Integer rating, Integer totalAnounces,
+                  Boolean emailVerified, Boolean phoneVerified) {
+        super(id, fullName, userName, email, phoneNumber, password, authProvider, providerId,
+                enabled, locked, profileImageUrl, createdAt, updatedAt);
+        this.wilaya = wilaya;
+        this.rating = rating;
+        this.totalAnounces = totalAnounces != null ? totalAnounces : 0;
+        this.emailVerified = emailVerified != null ? emailVerified : false;
+        this.phoneVerified = phoneVerified != null ? phoneVerified : false;
+    }
+
+    // Abstract method implementation
     @Override
     public UserRole getUserRole() {
         return UserRole.CLIENT;
     }
+
+    // Getters and Setters
+    public String getWilaya() {
+        return wilaya;
+    }
+
+    public void setWilaya(String wilaya) {
+        this.wilaya = wilaya;
+    }
+
+    public Integer getRating() {
+        return rating;
+    }
+
+    public void setRating(Integer rating) {
+        this.rating = rating;
+    }
+
+    public Integer getTotalAnounces() {
+        return totalAnounces;
+    }
+
+    public void setTotalAnounces(Integer totalAnounces) {
+        this.totalAnounces = totalAnounces;
+    }
+
+    public Boolean getEmailVerified() {
+        return emailVerified;
+    }
+
+    public void setEmailVerified(Boolean emailVerified) {
+        this.emailVerified = emailVerified;
+    }
+
+    public Boolean getPhoneVerified() {
+        return phoneVerified;
+    }
+
+    public void setPhoneVerified(Boolean phoneVerified) {
+        this.phoneVerified = phoneVerified;
+    }
+    // ADD GETTERS AND SETTERS FOR TRANSIENT FIELDS
+    public String getConfirmPassword() {
+        return confirmPassword;
+    }
+
+    public void setConfirmPassword(String confirmPassword) {
+        this.confirmPassword = confirmPassword;
+    }
+
+    public boolean isAcceptTerms() {
+        return acceptTerms;
+    }
+
+    public void setAcceptTerms(boolean acceptTerms) {
+        this.acceptTerms = acceptTerms;
+    }
+
 }
+

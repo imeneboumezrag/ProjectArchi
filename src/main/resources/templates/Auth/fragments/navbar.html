@@ -1,0 +1,129 @@
+
+<div xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6" th:fragment="navbar" >
+
+    <!-- NAVBAR - NOT LOGGED IN -->
+    <nav  sec:authorize="!isAuthenticated()" class="bg-white shadow-sm sticky top-0 z-50 ">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-teal-500 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-shopping-bag text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold text-gray-900">Ouedkniss</span>
+                    </a>
+                </div>
+
+                <!-- Categories -->
+                <div class="hidden md:flex space-x-6">
+                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Electronics</a>
+                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Fashion</a>
+                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Home</a>
+                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Vehicles</a>
+                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Jobs</a>
+                </div>
+
+                <!-- Right Side -->
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-teal-600">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+
+                    <select class="text-sm border-0 bg-transparent text-gray-600 focus:ring-0 cursor-pointer">
+                        <option>EN</option>
+                        <option>FR</option>
+                        <option>AR</option>
+                    </select>
+
+                    <a href="/login"
+                       class="hidden sm:inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 hover:text-teal-600">
+                        Log in
+                    </a>
+
+                    <a href="/signup"
+                       class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-blue-500 to-teal-500 text-white text-sm font-medium rounded-xl hover:from-blue-600 hover:to-teal-600 transition-all shadow-sm">
+                        Sign up
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- NAVBAR - LOGGED IN -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50" sec:authorize="isAuthenticated()">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-teal-500 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-shopping-bag text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold text-gray-900">Ouedkniss</span>
+                    </a>
+                </div>
+
+                <!-- Categories -->
+                <div class="hidden md:flex space-x-6">
+                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Electronics</a>
+                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Fashion</a>
+                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Home</a>
+                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Vehicles</a>
+                </div>
+
+                <!-- Right Side -->
+                <div class="flex items-center space-x-6">
+
+                    <button class="text-gray-600 hover:text-teal-600">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+
+                    <a href="/cart" class="relative text-gray-600 hover:text-teal-600">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-teal-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </a>
+
+                    <a href="/messages" class="relative text-gray-600 hover:text-teal-600">
+                        <i class="fas fa-envelope text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">3</span>
+                    </a>
+
+                    <!-- Profile dropdown -->
+                    <div class="relative">
+                        <button onclick="toggleDropdown()" class="flex items-center space-x-2 text-gray-700 hover:text-teal-600">
+                            <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-teal-500 rounded-full flex items-center justify-center">
+                                <span class="text-white text-sm font-semibold">A</span>
+                            </div>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+
+                        <div id="dropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg py-2 border border-gray-100">
+                            <a href="/profile" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                                <i class="fas fa-user mr-2"></i>My Profile
+                            </a>
+                            <a href="/my-ads" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                                <i class="fas fa-ad mr-2"></i>My Ads
+                            </a>
+                            <a href="/settings" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                                <i class="fas fa-cog mr-2"></i>Settings
+                            </a>
+                            <hr class="my-2">
+                            <a href="/logout" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Log out
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+</div>
+
