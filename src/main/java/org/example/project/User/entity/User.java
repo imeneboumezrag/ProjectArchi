@@ -25,7 +25,7 @@ public abstract class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Size(min = 10, max = 100, message = "names must be between 10 and 100")
+    @Size(min = 5, max = 100, message = "names must be between 5 and 100")
     @Column(length = 100, nullable = true)
     private String fullName;
 

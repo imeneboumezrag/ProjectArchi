@@ -9,6 +9,8 @@ import org.example.project.User.repository.UserRepository;
 import org.example.project.User.service.AuthentificationService;
 import org.example.project.User.service.UpdateProfil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
@@ -27,11 +29,10 @@ import java.util.Optional;
 @RequiredArgsConstructor
 @Slf4j
 public class AuthController {
-    @Autowired
     private UserRepository userRepository;
     private final AuthentificationService authenticationService;
-    @Autowired
-    private UpdateProfil updateProfil;
+    private final AuthenticationManager authenticationManager;
+    private final UpdateProfil updateProfil;
     @Autowired
     private ClientRepository clientRepository;
 
@@ -88,6 +89,8 @@ public class AuthController {
         }
 
         redirectAttributes.addFlashAttribute("successMessage", "Inscription réussie ! Vous pouvez vous connecter.");
+
+
         return "redirect:/login";
     }
     @GetMapping("/signupAdmin")

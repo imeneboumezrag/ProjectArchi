@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.example.project.User.entity.Client;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
@@ -74,6 +75,11 @@ public class Announce {
 
 //statistique
     //option premium
+// Many annonces → one client
+@ManyToOne(fetch = FetchType.LAZY, optional = false)
+@JoinColumn(name = "client_id", nullable = false)
+private Client client;
+
 }
 enum TypePrice {
     FIXE,

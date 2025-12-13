@@ -1,13 +1,13 @@
 package org.example.project.User.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.DiscriminatorValue;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Transient;
+import jakarta.persistence.*;
+import org.example.project.Announce.entity.Announce;
 import org.example.project.User.entity.enums.AuthProvider;
 import org.example.project.User.entity.enums.UserRole;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @DiscriminatorValue("CLIENT")
@@ -31,6 +31,23 @@ public class Client extends User {
 
     @Column(nullable = false)
     private Boolean phoneVerified = false;
+    @OneToMany(
+            mappedBy = "client",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true,
+            fetch = FetchType.LAZY
+    )
+    private List<Announce> annonces= new ArrayList<>();
+    // helper method to add annonce
+    public void addAnnonce(Announce annonce) {
+        annonces.add(annonce);
+        annonce.setClient(this);
+    }
+
+    public void removeAnnonce(Announce annonce) {
+        annonces.remove(annonce);
+        annonce.setClient(null);
+    }
 
     // Constructors
     public Client() {
