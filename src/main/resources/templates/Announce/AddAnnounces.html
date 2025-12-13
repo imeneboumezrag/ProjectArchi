@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Announce</title>
+</head>
+<body>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<h1 class="text-5xl font-bold text-heading text-center">Add new announce</h1>
+<form th:action="@{/announce/addNew}"  th:object="${announce}" method="post" class="p-6 mx-auto max-w-3xl">
+
+    <div class="grid gap-6 mb-6 md:grid-cols-2">
+        <div>
+        <label class="block mb-2 text-sm font-medium">Title</label>
+        <input type="text" th:field="*{title}"
+               class="bg-gray-100 border border-gray-300 text-sm rounded-lg w-full p-2.5"
+               placeholder="Title" required>
+    </div>
+    <div>
+        <label class="block mb-2 text-sm font-medium">Price</label>
+        <input type="number" th:field="*{price}"
+               class="bg-gray-100 border border-gray-300 text-sm rounded-lg w-full p-2.5"
+               placeholder="000.00"
+               required>
+    </div>
+        <div>
+            <label class="block mb-2 text-sm font-medium">Type Price</label>
+            <select th:field="*{typePrice}"
+                    class="w-full p-2.5 bg-gray-100 border rounded-lg">
+                <option value="FIXE">Fixe</option>
+                <option value="NEGOCIABE">Négociable</option>
+            </select>
+        </div>
+        <div>
+            <label class="block mb-2 text-sm font-medium">Product Status</label>
+            <select th:field="*{status}"
+                    class="w-full p-2.5 bg-gray-100 border rounded-lg">
+                <option value="NEUF">Neuf</option>
+                <option value="OCCASION">Occasion</option>
+                <option value="BON_ETAT">Bon état</option>
+                <option value="TRES_BON_ETAT">Très bon état</option>
+            </select>
+        </div>
+    <div>
+        <label class="block mb-2 text-sm font-medium">Wilaya</label>
+        <input type="text" th:field="*{wilaya}"
+               class="bg-gray-100 border border-gray-300 text-sm rounded-lg w-full p-2.5"
+               required>
+    </div>
+    <div>
+        <label class="block mb-2 text-sm font-medium">Commune</label>
+        <input type="text" th:field="*{commune}"
+               class="bg-gray-100 border border-gray-300 text-sm rounded-lg w-full p-2.5"
+               required>
+    </div>
+    <div class="mb-6">
+        <label class="block mb-2 text-sm font-medium">Full Address</label>
+        <input type="text" th:field="*{fullAddress}"
+               class="bg-gray-100 border border-gray-300 text-sm rounded-lg w-full p-2.5"
+               placeholder="Full address">
+    </div>
+        <div>
+            <label class="block mb-2 text-sm font-medium">Sub Category</label>
+            <select name="subCategoryId"
+                    class="w-full p-2.5 bg-gray-100 border rounded-lg" required>
+                <option value="">-- Select --</option>
+
+                <option th:each="c : ${subCategory}"
+                        th:value="${c.subCategoryId}"
+                        th:text="${c.subName}"></option>
+            </select>
+        </div>
+
+
+        <div class="mb-6 md:col-span-2">
+            <label class="block mb-2 text-sm font-medium">Description</label>
+            <textarea th:field="*{description}"
+                      class="bg-gray-100 border border-gray-300 text-sm rounded-lg w-full p-2.5"
+                      rows="10"
+                      placeholder="Description ..."
+                      required></textarea>
+        </div>
+    </div>
+    <div class="flex justify-center">
+    <button type="submit"
+            class="px-5 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+        Add
+    </button>
+    </div>
+
+</form>
+
+</body>
+</html>
