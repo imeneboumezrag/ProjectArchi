@@ -1,11 +1,11 @@
-package org.example.project.entity;
+package org.example.project.User.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Transient;
-import org.example.project.entity.enums.AuthProvider;
-import org.example.project.entity.enums.UserRole;
+import org.example.project.User.entity.enums.AuthProvider;
+import org.example.project.User.entity.enums.UserRole;
 
 import java.time.LocalDateTime;
 

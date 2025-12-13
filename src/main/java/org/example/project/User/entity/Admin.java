@@ -1,9 +1,8 @@
-package org.example.project.entity;
+package org.example.project.User.entity;
 
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
-import org.example.project.entity.enums.AuthProvider;
-import org.example.project.entity.enums.UserRole;
+import org.example.project.User.entity.enums.UserRole;
 
 @Entity
 @DiscriminatorValue("ADMIN")

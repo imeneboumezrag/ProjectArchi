@@ -1,6 +1,6 @@
-package org.example.project.repository;
+package org.example.project.User.repository;
 
-import org.example.project.entity.User;
+import org.example.project.User.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;

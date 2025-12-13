@@ -1,10 +1,10 @@
-package org.example.project.entity;
+package org.example.project.User.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import org.example.project.entity.enums.AuthProvider;
-import org.example.project.entity.enums.UserRole;
+import org.example.project.User.entity.enums.AuthProvider;
+import org.example.project.User.entity.enums.UserRole;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 

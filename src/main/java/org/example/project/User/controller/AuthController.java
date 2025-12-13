@@ -1,11 +1,14 @@
-package org.example.project.controller;
+package org.example.project.User.controller;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.example.project.entity.Admin;
-import org.example.project.entity.Client;
-import org.example.project.security.CustomUserDetails;
-import org.example.project.service.AuthentificationService;
+import org.example.project.User.entity.Admin;
+import org.example.project.User.entity.Client;
+import org.example.project.User.repository.ClientRepository;
+import org.example.project.User.repository.UserRepository;
+import org.example.project.User.service.AuthentificationService;
+import org.example.project.User.service.UpdateProfil;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
@@ -16,12 +19,21 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import jakarta.validation.Valid;
 
+import java.security.Principal;
+import java.time.format.DateTimeFormatter;
+import java.util.Optional;
+
 @Controller
 @RequiredArgsConstructor
 @Slf4j
 public class AuthController {
-
+    @Autowired
+    private UserRepository userRepository;
     private final AuthentificationService authenticationService;
+    @Autowired
+    private UpdateProfil updateProfil;
+    @Autowired
+    private ClientRepository clientRepository;
 
     // Home redirect
     @GetMapping("/")
@@ -106,6 +118,49 @@ public class AuthController {
         redirectAttributes.addFlashAttribute("successMessage", "Admin registered! You can now log in.");
         return "redirect:/login";
 
+    }
+    @GetMapping("/client/profil")
+    public String showProfilPage(Model model, Principal principal){
+
+        String email= principal.getName();
+        // Fetch user as Optional
+        Optional<Client> optionalUser = clientRepository.findByEmail(email);
+
+        // Unwrap Optional safely if present and cast to Client
+        if (optionalUser.isPresent() ) {
+            Client client = optionalUser.get();
+            String memberSince = client.getCreatedAt().format(DateTimeFormatter.ofPattern("MMMM yyyy"));
+            model.addAttribute("memberSince", memberSince);
+            model.addAttribute("user", client);
+        }
+
+        return "Auth/profil";
+    }
+    @GetMapping("/client/profil/update")
+    public String showUpdateProfil(Model model, Principal principal) {
+
+        String email = principal.getName();
+        // Fetch user as Optional
+        Optional<Client> optionalUser = clientRepository.findByEmail(email);
+
+        // Unwrap Optional safely if present and cast to Client
+        if (optionalUser.isPresent()) {
+            Client client = optionalUser.get();
+            String memberSince = client.getCreatedAt().format(DateTimeFormatter.ofPattern("MMMM yyyy"));
+            model.addAttribute("memberSince", memberSince);
+            model.addAttribute("user", client);
+        }
+        return "Auth/updateProfil";
+    }
+
+        @PostMapping("/client/profil/update")
+    public String updateProfil(@ModelAttribute("user") Client client, Principal principal) {
+
+        // Use logged-in user email to update the correct client
+        updateProfil.updateClient(client, principal.getName());
+
+        // Redirect back to profile page
+        return "redirect:/client/profil";
     }
 
 }

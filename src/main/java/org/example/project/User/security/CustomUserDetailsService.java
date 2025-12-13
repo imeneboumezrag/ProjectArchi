@@ -1,9 +1,9 @@
-package org.example.project.security;
+package org.example.project.User.security;
 
-import org.example.project.entity.User;
+import org.example.project.User.entity.User;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.example.project.repository.UserRepository;
+import org.example.project.User.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;

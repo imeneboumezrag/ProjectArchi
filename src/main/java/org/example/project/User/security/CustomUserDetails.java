@@ -1,8 +1,8 @@
-package org.example.project.security;
+package org.example.project.User.security;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import org.example.project.entity.User;
+import org.example.project.User.entity.User;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

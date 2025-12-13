@@ -1,4 +1,4 @@
-package org.example.project.dto;
+package org.example.project.User.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

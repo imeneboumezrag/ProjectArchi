@@ -1,11 +1,10 @@
-package org.example.project.service;
+package org.example.project.User.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.example.project.entity.Admin;
-import org.example.project.entity.Client;
-import org.example.project.entity.User;
-import org.example.project.repository.UserRepository;
+import org.example.project.User.entity.Admin;
+import org.example.project.User.entity.Client;
+import org.example.project.User.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

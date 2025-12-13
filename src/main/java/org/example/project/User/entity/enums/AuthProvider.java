@@ -1,4 +1,4 @@
-package org.example.project.entity.enums;
+package org.example.project.User.entity.enums;
 
 public enum AuthProvider{
     LOCAL,
