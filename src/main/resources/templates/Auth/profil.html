@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-50">
+
+<!-- Navbar -->
+<div th:insert="~{Auth/fragments/navbar.html :: navbar}"></div>
+
+<!-- MAIN PROFILE SECTION -->
+<main class="max-w-4xl mx-auto px-4 py-12">
+
+    <!-- Profile Card -->
+    <div class="bg-white rounded-2xl p-8 shadow-md shadow-slate-200/60 ring-1 ring-slate-100">
+
+        <!-- TOP: avatar + basic info -->
+        <div class="flex flex-col md:flex-row gap-10 md:items-start items-center">
+
+            <!-- Avatar -->
+            <div>
+                <!-- Replace with real image if available -->
+                <div class="w-32 h-32 rounded-full bg-gradient-to-tr from-teal-200 to-blue-200
+                                flex items-center justify-center text-white text-4xl font-semibold shadow">
+                    <span th:text="${user.userName.substring(0,1).toUpperCase()}">U</span>
+                </div>
+            </div>
+
+            <!-- Main Text Info -->
+            <div class="flex-1">
+                <h1 class="text-3xl font-semibold text-slate-800"
+                    th:text="${user.userName}">User Name</h1>
+
+                <p class="text-slate-500 mt-1 text-sm">
+                    Member since <span th:text="${memberSince}">…</span>
+                </p>
+
+                <!-- Basic buttons -->
+                <div class="flex gap-4 mt-6 flex-wrap">
+                    <a th:href="@{/client/profil/update}"
+                       class="px-5 py-3 rounded-xl bg-gradient-to-r from-teal-400 to-blue-400
+                                  text-white font-medium shadow hover:opacity-90 transition">
+                        Edit Profile
+                    </a>
+
+                    <a th:href="@{/logout}"
+                       class="px-5 py-3 rounded-xl border border-slate-300 text-slate-600
+                                  hover:bg-slate-100 transition">
+                        Log Out
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="my-10 border-t border-slate-200"></div>
+
+        <!-- DETAILS GRID -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div>
+                <p class="text-sm text-slate-500">Email</p>
+                <p class="font-medium text-slate-700 mt-1"
+                   th:text="${user.email}">example@email.com</p>
+            </div>
+
+            <div>
+                <p class="text-sm text-slate-500">Phone</p>
+                <p class="font-medium text-slate-700 mt-1"
+                   th:text="${user.phoneNumber != null} ? ${user.phoneNumber} : '+213 …'">+213 …</p>
+            </div>
+
+            <div>
+                <p class="text-sm text-slate-500">Wilaya</p>
+                <p class="font-medium text-slate-700 mt-1"
+                   th:text="${user.wilaya != null} ? ${user.wilaya} : 'N/A'">Algiers</p>
+            </div>
+
+        </div>
+    </div>
+    <!-- CLIENT ANNOUNCES SECTION -->
+    <div class="mt-12">
+        <h2 class="text-2xl font-semibold text-slate-800 mb-6">Your Annonces</h2>
+
+        <!-- Grid of annonces placeholders -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Repeat this card for each annonce -->
+            <div class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">
+                <div class="h-40 bg-gray-200 rounded-lg mb-4 flex items-center justify-center text-gray-400">
+                    Image Placeholder
+                </div>
+                <h3 class="font-medium text-gray-800">Annonce Title</h3>
+                <p class="text-gray-500 text-sm mt-1">Short description or price</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">
+                <div class="h-40 bg-gray-200 rounded-lg mb-4 flex items-center justify-center text-gray-400">
+                    Image Placeholder
+                </div>
+                <h3 class="font-medium text-gray-800">Annonce Title</h3>
+                <p class="text-gray-500 text-sm mt-1">Short description or price</p>
+            </div>
+            <!-- Add more placeholders as needed -->
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+
+</main>
+<div th:insert="~{Auth/fragments/footer.html :: footer}"></div>
+
+
+</body>
+</html>
