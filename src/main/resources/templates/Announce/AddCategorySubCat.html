@@ -31,7 +31,7 @@
                 <label class="block font-medium">Select Category</label>
                 <select th:field="*{category}" class="w-full p-2 border rounded-lg" required>
                     <option value="">-- Select Category --</option>
-                    <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.categoryName}"></option>
+                    <option th:each="cat : ${categories}" th:value="${cat.categoryId}" th:text="${cat.categoryName}"></option>
                 </select>
 
                 <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700">

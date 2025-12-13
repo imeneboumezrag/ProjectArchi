@@ -66,8 +66,8 @@
                     class="w-full p-2.5 bg-gray-100 border rounded-lg" required>
                 <option value="">-- Select --</option>
 
-                <option th:each="c : ${subcategories}"
-                        th:value="${c.id_subCategory}"
+                <option th:each="c : ${subCategory}"
+                        th:value="${c.subCategoryId}"
                         th:text="${c.subName}"></option>
             </select>
         </div>

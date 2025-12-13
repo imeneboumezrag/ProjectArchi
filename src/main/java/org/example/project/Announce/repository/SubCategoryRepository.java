@@ -1,6 +1,6 @@
-package org.example.project.repository;
+package org.example.project.Announce.repository;
 
-import org.example.project.entity.SubCategory;
+import org.example.project.Announce.entity.SubCategory;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

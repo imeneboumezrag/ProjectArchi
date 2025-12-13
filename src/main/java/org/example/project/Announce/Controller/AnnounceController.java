@@ -1,10 +1,9 @@
-package org.example.project.Controller;
+package org.example.project.Announce.Controller;
 
 import lombok.RequiredArgsConstructor;
-import org.example.project.Service.AnnounceService;
-import org.example.project.Service.SubCatService;
-import org.example.project.entity.Announce;
-import org.example.project.entity.SubCategory;
+import org.example.project.Announce.Service.AnnounceService;
+import org.example.project.Announce.Service.SubCatService;
+import org.example.project.Announce.entity.Announce;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.ui.Model;

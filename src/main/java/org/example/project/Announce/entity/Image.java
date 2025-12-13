@@ -1,4 +1,4 @@
-package org.example.project.entity;
+package org.example.project.Announce.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;

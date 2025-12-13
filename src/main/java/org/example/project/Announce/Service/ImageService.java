@@ -1,11 +1,10 @@
-package org.example.project.Service;
+package org.example.project.Announce.Service;
 
 import lombok.RequiredArgsConstructor;
-import org.example.project.entity.Announce;
-import org.example.project.entity.Image;
-import org.example.project.repository.AnnounceRepository;
-import org.example.project.repository.ImageRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.example.project.Announce.entity.Announce;
+import org.example.project.Announce.entity.Image;
+import org.example.project.Announce.repository.AnnounceRepository;
+import org.example.project.Announce.repository.ImageRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
