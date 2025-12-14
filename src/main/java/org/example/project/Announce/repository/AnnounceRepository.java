@@ -13,6 +13,7 @@ List<Announce> findByWilaya(String wilaya);
 List<Announce> findByStatus(String status);
 List<Announce> findByTitleContaining (String keyword);
 List<Announce> findAllByOrderByCreationDateDesc();
+List<Announce> findByClientId(Long clientId);
 
 
 }

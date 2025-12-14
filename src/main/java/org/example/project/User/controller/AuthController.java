@@ -2,6 +2,9 @@ package org.example.project.User.controller;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.example.project.Announce.Service.AnnounceService;
+import org.example.project.Announce.entity.Announce;
+import org.example.project.Announce.repository.AnnounceRepository;
 import org.example.project.User.entity.Admin;
 import org.example.project.User.entity.Client;
 import org.example.project.User.repository.ClientRepository;
@@ -23,6 +26,7 @@ import jakarta.validation.Valid;
 
 import java.security.Principal;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Optional;
 
 @Controller
@@ -35,6 +39,7 @@ public class AuthController {
     private final UpdateProfil updateProfil;
     @Autowired
     private ClientRepository clientRepository;
+    private final AnnounceService announceService;
 
     // Home redirect
     @GetMapping("/")
@@ -135,6 +140,8 @@ public class AuthController {
             String memberSince = client.getCreatedAt().format(DateTimeFormatter.ofPattern("MMMM yyyy"));
             model.addAttribute("memberSince", memberSince);
             model.addAttribute("user", client);
+            List<Announce> announces = announceService.getAnnouncesByUserId(client.getId());
+            model.addAttribute("announces", announces);
         }
 
         return "Auth/profil";
