@@ -67,7 +67,8 @@ public class Client extends User {
         this.emailVerified = emailVerified != null ? emailVerified : false;
         this.phoneVerified = phoneVerified != null ? phoneVerified : false;
     }
-
+    @OneToMany(mappedBy = "client", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Announce> announces;
     // Abstract method implementation
     @Override
     public UserRole getUserRole() {

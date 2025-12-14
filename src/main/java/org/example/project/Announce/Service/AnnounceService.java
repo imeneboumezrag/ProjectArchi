@@ -2,9 +2,15 @@ package org.example.project.Announce.Service;
 
 import lombok.RequiredArgsConstructor;
 import org.example.project.Announce.entity.Announce;
+import org.example.project.Announce.entity.Image;
 import org.example.project.Announce.entity.SubCategory;
 import org.example.project.Announce.repository.AnnounceRepository;
+import org.example.project.Announce.repository.ImageRepository;
 import org.example.project.Announce.repository.SubCategoryRepository;
+import org.example.project.User.entity.Client;
+import org.example.project.User.entity.User;
+import org.example.project.User.repository.ClientRepository;
+import org.example.project.User.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,14 +20,22 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AnnounceService {
 @Autowired
-private AnnounceRepository annRep;
+private final AnnounceRepository annRep;
 @Autowired
-private SubCategoryRepository subCRep;
+private final SubCategoryRepository subCRep;
+@Autowired
+private final ClientRepository clientRep;
+@Autowired
+private final ImageRepository imageRep;
 
-public Announce createAnnounce(Announce announce , Integer subCategoryId) {
+public Announce createAnnounce(Announce announce , Integer subCategoryId, Long userId ) {
+    Client client = clientRep.findById(userId)
+            .orElseThrow(() -> new RuntimeException("User not found"));
+
     SubCategory sub = subCRep.findById(subCategoryId)
-            .orElseThrow(()-> new IllegalArgumentException("Sub category id not found."));
-    announce.setSubCategory(sub); //associer la sub category trouver
+            .orElseThrow(() -> new IllegalArgumentException("Sub category id not found."));
+    announce.setSubCategory(sub);
+    announce.setClient(client);
     return annRep.save(announce);
 }
 public Announce getById(int id){

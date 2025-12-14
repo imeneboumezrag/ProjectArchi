@@ -4,6 +4,9 @@ import lombok.RequiredArgsConstructor;
 import org.example.project.Announce.Service.AnnounceService;
 import org.example.project.Announce.Service.SubCatService;
 import org.example.project.Announce.entity.Announce;
+import org.example.project.Announce.entity.Image;
+import org.example.project.User.security.CustomUserDetails;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.ui.Model;
@@ -25,8 +28,13 @@ public class AnnounceController {
     }
  @PostMapping("/announce/addNew")
     public String saveAnnounce(@ModelAttribute Announce announce,
-                               @RequestParam("subCategoryId") Integer subCategoryId) {
-       announceService.createAnnounce(announce,subCategoryId);
-       return "redirect:/Auth/homepage"; //a revoir
+                               @RequestParam("subCategoryId") Integer subCategoryId,
+                               @AuthenticationPrincipal CustomUserDetails userDetails) {
+       Long userId = userDetails.getUserId();
+       announceService.createAnnounce(announce,subCategoryId,userId);
+
+
+
+     return "redirect:/home"; //a revoir
  }
 }

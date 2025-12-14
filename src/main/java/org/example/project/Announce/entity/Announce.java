@@ -12,6 +12,7 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -65,20 +66,21 @@ public class Announce {
     private LocalDateTime creationDate;
 
 //vendeur
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name="client_id" , nullable = false )
+    private Client client;
 //subcategory
     @ManyToOne (fetch = FetchType.LAZY)
     @JoinColumn(name="sub_category_id" , nullable = false )
     private SubCategory subCategory;
     //image
     @OneToMany(mappedBy = "announce", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Image> images;
+    private List<Image> images= new ArrayList<>();
 
 //statistique
     //option premium
 // Many annonces → one client
-@ManyToOne(fetch = FetchType.LAZY, optional = false)
-@JoinColumn(name = "client_id", nullable = false)
-private Client client;
+
 
 }
 enum TypePrice {
