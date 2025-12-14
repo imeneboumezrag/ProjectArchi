@@ -84,16 +84,18 @@
     <!-- CLIENT ANNOUNCES SECTION -->
     <div class="mt-12">
         <h2 class="text-2xl font-semibold text-slate-800 mb-6">Your Annonces</h2>
-
+        <div th:if="${#lists.isEmpty(announces)}" class="text-gray-500">
+            You have no annonces yet. <a href="/create-annonce" class="text-blue-500">Create one here</a>.
+        </div>
         <!-- Grid of annonces placeholders -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div th:if="${!#lists.isEmpty(announces)}" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- Repeat this card for each annonce -->
-            <div class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">
+            <div th:each="annonce : ${announces}" class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">
                 <div class="h-40 bg-gray-200 rounded-lg mb-4 flex items-center justify-center text-gray-400">
                     Image Placeholder
                 </div>
-                <h3 class="font-medium text-gray-800">Annonce Title</h3>
-                <p class="text-gray-500 text-sm mt-1">Short description or price</p>
+                <h3  th:text="${annonce.title}" class="font-medium text-gray-800"></h3>
+                <p th:text="${annonce.description}" class="text-gray-500 text-sm mt-1"></p>
             </div>
 
             <div class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">

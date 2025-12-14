@@ -81,4 +81,8 @@ public void deleteAnnounce(int id){
     public List<Announce> findByStatus(String status){
         return annRep.findByStatus(status);
     }
+
+    public List<Announce> getAnnouncesByUserId(Long clientId) {
+        return annRep.findByClientId(clientId);
+    }
 }
