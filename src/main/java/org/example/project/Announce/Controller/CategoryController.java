@@ -19,7 +19,7 @@ public class CategoryController {
     private final CategoryService categoryService;
     private final SubCatService subCatService;
 
-    @GetMapping("/admin/category-subcategory/new")
+    @GetMapping("/category-subcategory/new")
     public String showForm(Model model) {
         model.addAttribute("category", new Category());
         model.addAttribute("subCategory", new SubCategory());

@@ -51,8 +51,16 @@ public class SecurityConfig{
                                 "/js/**",
                                 "/images/**",
                                 "/error",
-                                   "/homepage"
+                                   "/homepage",
+                                "/signupAdmin",
+                                "/announce/search"
                         ).permitAll()
+                        .requestMatchers("/ws/**").permitAll()              // WebSocket endpoint
+                        .requestMatchers("/app/**").permitAll()             // STOMP app destination
+                        .requestMatchers("/topic/**").permitAll()
+                        .requestMatchers("/announces").permitAll()// STOMP topic destination
+                        .requestMatchers("/messages").authenticated()       // Messages page
+                        .requestMatchers("/api/messages/**").authenticated()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/client/**").hasRole("CLIENT")
                         .anyRequest().authenticated()

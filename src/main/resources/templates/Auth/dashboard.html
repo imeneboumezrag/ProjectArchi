@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Ouedkniss</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+
+<!-- NAVBAR -->
+<div th:insert="~{Auth/fragments/navbar.html :: navbar}"></div>
+
+<!-- DASHBOARD HEADER -->
+<section class="bg-gradient-to-br from-blue-500 to-teal-500 text-white py-6 px-6">
+    <h1 class="text-3xl font-bold">Admin Dashboard</h1>
+    <p class="mt-1 text-blue-100">Overview of users and announces</p>
+</section>
+
+<!-- DASHBOARD CONTENT -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- USERS CARD -->
+    <div class="bg-white rounded-2xl shadow-lg p-6">
+        <h2 class="text-xl font-semibold mb-4 text-gray-800">Users</h2>
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead>
+            <tr>
+                <th class="px-4 py-2 text-left text-gray-600">#</th>
+                <th class="px-4 py-2 text-left text-gray-600">Full Name</th>
+                <th class="px-4 py-2 text-left text-gray-600">Email</th>
+                <th class="px-4 py-2 text-left text-gray-600">Created At</th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+            <tr th:each="user, iterStat : ${users}">
+                <td class="px-4 py-2" th:text="${iterStat.count}">1</td>
+                <td class="px-4 py-2" th:text="${user.fullName}">John Doe</td>
+                <td class="px-4 py-2" th:text="${user.email}">john@example.com</td>
+                <td class="px-4 py-2" th:text="${#temporals.format(user.createdAt,'yyyy-MM-dd HH:mm')}">2026-01-25 22:00</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ANNOUNCES CARD -->
+    <div class="bg-white rounded-2xl shadow-lg p-6">
+        <h2 class="text-xl font-semibold mb-4 text-gray-800">Announces</h2>
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead>
+            <tr>
+                <th class="px-4 py-2 text-left text-gray-600">#</th>
+                <th class="px-4 py-2 text-left text-gray-600">Title</th>
+                <th class="px-4 py-2 text-left text-gray-600">User</th>
+                <th class="px-4 py-2 text-left text-gray-600">Created At</th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+            <tr th:each="announce, iterStat : ${announces}">
+                <td class="px-4 py-2" th:text="${iterStat.count}">1</td>
+                <td class="px-4 py-2" th:text="${announce.title}">Bike for Sale</td>
+                <td class="px-4 py-2" th:text="${announce.user.fullName}">John Doe</td>
+                <td class="px-4 py-2" th:text="${#temporals.format(announce.createdAt,'yyyy-MM-dd HH:mm')}">2026-01-25 21:00</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div th:insert="~{Auth/fragments/footer.html :: footer}"></div>
+
+</body>
+</html>
+
+

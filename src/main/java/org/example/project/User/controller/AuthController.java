@@ -40,7 +40,6 @@ public class AuthController {
     @Autowired
     private ClientRepository clientRepository;
     private final AnnounceService announceService;
-
     // Home redirect
     @GetMapping("/")
     public String home() {
@@ -121,7 +120,7 @@ public class AuthController {
         String result = authenticationService.registerAdmin(admin,confirmPassword);
         if (!"SUCCESS".equals(result)) {
             model.addAttribute("errorMessage", result);
-            return "Auth/admin-signup";
+            return "Auth/adminSignup";
         }
         redirectAttributes.addFlashAttribute("successMessage", "Admin registered! You can now log in.");
         return "redirect:/login";
@@ -172,5 +171,14 @@ public class AuthController {
         // Redirect back to profile page
         return "redirect:/client/profil";
     }
+    @PostMapping("/user/profil/delete")
+    public String deleteProfile(Authentication authentication) {
+
+        String email = authentication.getName(); // or username
+        updateProfil.deleteByEmail(email);
+
+        return "redirect:/logout";
+    }
+
 
 }

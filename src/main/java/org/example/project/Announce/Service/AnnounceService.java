@@ -28,6 +28,7 @@ private final ClientRepository clientRep;
 @Autowired
 private final ImageRepository imageRep;
 
+
 public Announce createAnnounce(Announce announce , Integer subCategoryId, Long userId ) {
     Client client = clientRep.findById(userId)
             .orElseThrow(() -> new RuntimeException("User not found"));
@@ -84,5 +85,13 @@ public void deleteAnnounce(int id){
 
     public List<Announce> getAnnouncesByUserId(Long clientId) {
         return annRep.findByClientId(clientId);
+    }
+    public List<Announce> filterAnnounces(Long subCategoryId,
+                                          Double minPrice, Double maxPrice){
+    return annRep.filterAnnounces(subCategoryId, minPrice, maxPrice);
+    }
+    public List<Announce> search(String keyword){
+    if (keyword==null || keyword.isBlank()) return annRep.findAll();
+    return annRep.searchByTitle(keyword);
     }
 }

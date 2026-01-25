@@ -6,7 +6,7 @@
 </head>
 <body>
 <script src="https://cdn.tailwindcss.com"></script>
-
+<div th:insert="~{Auth/fragments/navbar.html :: navbar}"></div>
 <h1 class="text-5xl font-bold text-heading text-center">Add new announce</h1>
 <form th:action="@{/announce/addNew}"  th:object="${announce}" method="post" class="p-6 mx-auto max-w-3xl">
 

@@ -50,10 +50,33 @@
                 Update Profile
             </button>
         </form>
+        <!-- DELETE ACCOUNT -->
+        <div class="mt-10 border-t pt-6">
+            <h2 class="text-lg font-semibold text-red-600 mb-3">Delete Profil</h2>
+
+            <form th:action="@{/user/profil/delete}" method="post"
+                  onsubmit="return confirmDelete();">
+
+                <button type="submit"
+                        class="w-full bg-red-500 text-white font-semibold py-3 px-4 rounded-xl
+                       hover:bg-red-600 transition-all shadow-md">
+                    Delete my account
+                </button>
+            </form>
+        </div>
+
     </div>
 
 </main>
 
 <div th:insert="~{Auth/fragments/footer.html :: footer}"></div>
 </body>
+<script>
+    function confirmDelete() {
+        return confirm(
+            "⚠️ Are you sure you want to delete your account?\nThis action is irreversible."
+        );
+    }
+</script>
+
 </html>

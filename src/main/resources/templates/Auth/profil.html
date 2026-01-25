@@ -11,7 +11,6 @@
 <!-- Navbar -->
 <div th:insert="~{Auth/fragments/navbar.html :: navbar}"></div>
 
-<!-- MAIN PROFILE SECTION -->
 <main class="max-w-4xl mx-auto px-4 py-12">
 
     <!-- Profile Card -->
@@ -20,9 +19,7 @@
         <!-- TOP: avatar + basic info -->
         <div class="flex flex-col md:flex-row gap-10 md:items-start items-center">
 
-            <!-- Avatar -->
             <div>
-                <!-- Replace with real image if available -->
                 <div class="w-32 h-32 rounded-full bg-gradient-to-tr from-teal-200 to-blue-200
                                 flex items-center justify-center text-white text-4xl font-semibold shadow">
                     <span th:text="${user.userName.substring(0,1).toUpperCase()}">U</span>
@@ -38,7 +35,6 @@
                     Member since <span th:text="${memberSince}">…</span>
                 </p>
 
-                <!-- Basic buttons -->
                 <div class="flex gap-4 mt-6 flex-wrap">
                     <a th:href="@{/client/profil/update}"
                        class="px-5 py-3 rounded-xl bg-gradient-to-r from-teal-400 to-blue-400
@@ -55,10 +51,8 @@
             </div>
         </div>
 
-        <!-- Divider -->
         <div class="my-10 border-t border-slate-200"></div>
 
-        <!-- DETAILS GRID -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
             <div>
@@ -89,7 +83,6 @@
         </div>
         <!-- Grid of annonces placeholders -->
         <div th:if="${!#lists.isEmpty(announces)}" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Repeat this card for each annonce -->
             <div th:each="annonce : ${announces}" class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">
                 <div class="h-40 bg-gray-200 rounded-lg mb-4 flex items-center justify-center text-gray-400">
                     Image Placeholder
@@ -105,7 +98,6 @@
                 <h3 class="font-medium text-gray-800">Annonce Title</h3>
                 <p class="text-gray-500 text-sm mt-1">Short description or price</p>
             </div>
-            <!-- Add more placeholders as needed -->
         </div>
     </div>
 
