@@ -15,7 +15,10 @@ import org.example.project.User.entity.User;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -41,6 +44,28 @@ public class AdminController {
 
         return "Auth/dashboard";
     }
+    @PostMapping("/users/delete")
+    public String deleteUser(@RequestParam("id") Long userId, RedirectAttributes redirectAttributes) {
+        try {
+            userRepository.deleteById(userId);
+            redirectAttributes.addFlashAttribute("success", "User deleted successfully.");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Failed to delete user.");
+        }
+        return "redirect:/admin/dashboard";
+    }
+    @PostMapping("/announces/delete")
+    public String deleteAnnounce(@RequestParam("id") Long announceId, RedirectAttributes redirectAttributes) {
+        try {
+            announceService.deleteById(announceId); // assuming you have this method in your service
+            redirectAttributes.addFlashAttribute("success", "Announce deleted successfully.");
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "Failed to delete announce.");
+        }
+        return "redirect:/admin/dashboard";
+    }
+
+
 }
 
 

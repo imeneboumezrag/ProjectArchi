@@ -5,74 +5,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Ouedkniss</title>
+    <title>Ouedkniss Admin Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-gray-50">
+<body class="bg-gray-50 flex">
 
-<!-- NAVBAR -->
-<div th:insert="~{Auth/fragments/navbar.html :: navbar}"></div>
+<!-- SIDEBAR -->
+<aside class="w-64 bg-gradient-to-b from-blue-600 to-teal-500 text-white min-h-screen flex flex-col">
+    <div class="p-6 text-center font-bold text-2xl border-b border-white/20">Admin</div>
+    <nav class="flex-1 p-6 space-y-3">
+        <a href="/admin/dashboard" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/20 transition">
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+        </a>
+        <a href="/admin/users" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/20 transition">
+            <i class="fas fa-users"></i> Users
+        </a>
+        <a href="/admin/announces" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/20 transition">
+            <i class="fas fa-box"></i> Announces
+        </a>
+        <a href="/admin/settings" class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/20 transition">
+            <i class="fas fa-cog"></i> Settings
+        </a>
+    </nav>
+    <div class="p-6 border-t border-white/20">
+        <button class="w-full flex items-center justify-center gap-2 py-2 bg-white text-teal-600 font-semibold rounded-lg hover:bg-gray-100">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+</aside>
 
-<!-- DASHBOARD HEADER -->
-<section class="bg-gradient-to-br from-blue-500 to-teal-500 text-white py-6 px-6">
-    <h1 class="text-3xl font-bold">Admin Dashboard</h1>
-    <p class="mt-1 text-blue-100">Overview of users and announces</p>
-</section>
+<!-- MAIN CONTENT -->
+<main class="flex-1 p-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-6">Dashboard</h1>
 
-<!-- DASHBOARD CONTENT -->
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- DASHBOARD CARDS -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
+            <div class="text-sm text-gray-500">Total Users</div>
+            <div class="text-2xl font-bold text-gray-900" th:text="${users.size()}">0</div>
+        </div>
+        <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition">
+            <div class="text-sm text-gray-500">Total Announces</div>
+            <div class="text-2xl font-bold text-gray-900" th:text="${announces.size()}">0</div>
+        </div>
+    </div>
 
-    <!-- USERS CARD -->
-    <div class="bg-white rounded-2xl shadow-lg p-6">
-        <h2 class="text-xl font-semibold mb-4 text-gray-800">Users</h2>
-        <table class="min-w-full divide-y divide-gray-200">
+    <!-- LATEST USERS -->
+    <div class="bg-white rounded-xl shadow p-6 mb-8">
+        <h2 class="text-xl font-semibold mb-4">Latest Users</h2>
+        <table class="w-full table-auto border-collapse">
             <thead>
-            <tr>
-                <th class="px-4 py-2 text-left text-gray-600">#</th>
-                <th class="px-4 py-2 text-left text-gray-600">Full Name</th>
-                <th class="px-4 py-2 text-left text-gray-600">Email</th>
-                <th class="px-4 py-2 text-left text-gray-600">Created At</th>
+            <tr class="bg-gray-100 text-left">
+                <th class="p-3">ID</th>
+                <th class="p-3">Username</th>
+                <th class="p-3">Email</th>
+                <th class="p-3">Joined At</th>
             </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100">
-            <tr th:each="user, iterStat : ${users}">
-                <td class="px-4 py-2" th:text="${iterStat.count}">1</td>
-                <td class="px-4 py-2" th:text="${user.fullName}">John Doe</td>
-                <td class="px-4 py-2" th:text="${user.email}">john@example.com</td>
-                <td class="px-4 py-2" th:text="${#temporals.format(user.createdAt,'yyyy-MM-dd HH:mm')}">2026-01-25 22:00</td>
-            </tr>
+            <tbody>
+            <tr th:each="user : ${users}" class="border-b hover:bg-gray-50 transition">
+                <td class="p-3" th:text="${user.id}">1</td>
+                <td class="p-3" th:text="${user.userName}">username</td>
+                <td class="p-3" th:text="${user.email}">email@example.com</td>
+                <td class="p-3" th:text="${user.updatedAt}
+">2026-01-25</td>
+                <td class="p-3">
+                    <form th:action="@{/admin/users/delete}" method="post" th:object="${user}">
+                        <input type="hidden" th:name="id" th:value="${user.id}" />
+                        <button type="submit"
+                                class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600">
+                            Delete
+                        </button>
+                    </form>
+                </td>            </tr>
             </tbody>
         </table>
     </div>
 
-    <!-- ANNOUNCES CARD -->
-    <div class="bg-white rounded-2xl shadow-lg p-6">
-        <h2 class="text-xl font-semibold mb-4 text-gray-800">Announces</h2>
-        <table class="min-w-full divide-y divide-gray-200">
+    <!-- LATEST ANNOUNCES -->
+    <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-xl font-semibold mb-4">Latest Announces</h2>
+        <table class="w-full table-auto border-collapse">
             <thead>
-            <tr>
-                <th class="px-4 py-2 text-left text-gray-600">#</th>
-                <th class="px-4 py-2 text-left text-gray-600">Title</th>
-                <th class="px-4 py-2 text-left text-gray-600">User</th>
-                <th class="px-4 py-2 text-left text-gray-600">Created At</th>
+            <tr class="bg-gray-100 text-left">
+                <th class="p-3">ID</th>
+                <th class="p-3">Title</th>
+                <th class="p-3">User</th>
+                <th class="p-3">Created At</th>
             </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100">
-            <tr th:each="announce, iterStat : ${announces}">
-                <td class="px-4 py-2" th:text="${iterStat.count}">1</td>
-                <td class="px-4 py-2" th:text="${announce.title}">Bike for Sale</td>
-                <td class="px-4 py-2" th:text="${announce.user.fullName}">John Doe</td>
-                <td class="px-4 py-2" th:text="${#temporals.format(announce.createdAt,'yyyy-MM-dd HH:mm')}">2026-01-25 21:00</td>
+            <tbody>
+            <tr th:each="announce : ${announces}" class="border-b hover:bg-gray-50 transition">
+                <td class="p-3" th:text="${announce.id}">1</td>
+                <td class="p-3" th:text="${announce.title}">Title</td>
+                <td class="p-3" th:text="${announce.client.userName}">User</td>
+                <td class="p-3" th:text="${announce.creationDate}">2026-01-25</td>
+                <td class="p-3">
+                    <form th:action="@{/admin/announces/delete}" method="post" th:object="${announce}">
+                        <input type="hidden" th:name="id" th:value="${announce.id}" />
+                        <button type="submit"
+                                class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600">
+                            Delete
+                        </button>
+                    </form>
+                </td>
             </tr>
             </tbody>
         </table>
     </div>
-
-</div>
-
-<!-- FOOTER -->
-<div th:insert="~{Auth/fragments/footer.html :: footer}"></div>
+</main>
 
 </body>
 </html>

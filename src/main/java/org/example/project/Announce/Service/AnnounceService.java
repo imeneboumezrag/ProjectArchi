@@ -94,4 +94,8 @@ public void deleteAnnounce(int id){
     if (keyword==null || keyword.isBlank()) return annRep.findAll();
     return annRep.searchByTitle(keyword);
     }
+    public void deleteById(Long id) {
+        annRep.deleteById(Math.toIntExact(id));
+    }
+
 }
