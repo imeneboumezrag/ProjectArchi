@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" >
 <head>
     <meta charset="UTF-8">
     <title>Add Announce</title>
@@ -7,8 +7,15 @@
 <body>
 <script src="https://cdn.tailwindcss.com"></script>
 
-<h1 class="text-5xl font-bold text-heading text-center">Add new announce</h1>
-<form th:action="@{/announce/addNew}"  th:object="${announce}" method="post" class="p-6 mx-auto max-w-3xl">
+<div th:insert="~{Auth/fragments/navbar.html :: navbar}"></div>
+<h1 class="text-5xl font-bold text-center mt-10
+           bg-gradient-to-br from-blue-500 to-teal-500
+           bg-clip-text text-transparent">
+    Add new announce
+</h1>
+
+<form th:action="@{/announce/addNew}"  th:object="${announce}" method="post" class="p-6 mx-auto max-w-3xl"
+      enctype="multipart/form-data">
 
     <div class="grid gap-6 mb-6 md:grid-cols-2">
         <div>
@@ -44,9 +51,11 @@
         </div>
     <div>
         <label class="block mb-2 text-sm font-medium">Wilaya</label>
-        <input type="text" th:field="*{wilaya}"
+        <select th:field="*{wilaya}"
                class="bg-gray-100 border border-gray-300 text-sm rounded-lg w-full p-2.5"
                required>
+            <option value="" disabled selected>Select wilaya</option>
+        </select>
     </div>
     <div>
         <label class="block mb-2 text-sm font-medium">Commune</label>
@@ -81,6 +90,11 @@
                       placeholder="Description ..."
                       required></textarea>
         </div>
+        <div class="mb-6 md:col-span-2">
+            <label class="block mb-2 text-sm font-medium">Images</label>
+            <input type="file" name="imageFiles" multiple accept="image/*" class="bg-gray-100 border border-gray-300 text-sm rounded-lg w-full p-2.5" >
+            <small class="text-gray-500">Select an image ( JPG, PNG, etc.)</small>
+        </div>
     </div>
 
     <div class="flex justify-center">
@@ -91,6 +105,25 @@
     </div>
 
 </form>
+<script>
+    const wilayas = [
+        "Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa","Biskra","Béchar",
+        "Blida","Bouira","Tamanrasset","Tébessa","Tlemcen","Tiaret","Tizi Ouzou","Algiers",
+        "Djelfa","Jijel","Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma","Constantine",
+        "Médéa","Mostaganem","M'Sila","Mascara","Ouargla","Oran","El Bayadh","Illizi",
+        "Bordj Bou Arreridj","Boumerdès","El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela",
+        "Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma","Aïn Témouchent","Ghardaïa","Relizane",
+        "Timimoun","Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès","In Salah","In Guezzam","Touggourt"
+    ];
 
+    const select = document.getElementById('wilaya');
+    wilayas.forEach(w => {
+        let opt = document.createElement('option');
+        opt.value = w;
+        opt.text = w;
+        select.add(opt);
+    });
+</script>
+<div th:insert="~{Auth/fragments/footer.html :: footer}"></div>
 </body>
 </html>

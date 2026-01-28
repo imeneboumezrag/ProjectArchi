@@ -100,10 +100,7 @@ public class AuthController {
         model.addAttribute("admin", new Admin());
         return "Auth/signupAdmin";
     }
-    @GetMapping("/homepage")
-        public String showHomepage(){
-        return "Auth/homepage";
-        }
+
     @PostMapping("/auth/signupAdmin")
     public String processAdminSignup(
             @Valid @ModelAttribute("admin") Admin admin,

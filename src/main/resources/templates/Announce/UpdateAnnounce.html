@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <meta charset="UTF-8">
+    <title>Update Announce</title>
+</head>
+<body>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<div th:insert="~{Auth/fragments/navbar.html :: navbar}"></div>
+<h1 class="text-5xl font-bold text-center mt-10
+           bg-gradient-to-br from-blue-500 to-teal-500
+           bg-clip-text text-transparent">
+    Edit announce
+</h1>
+
+<form th:action="@{/announce/update/{id}(id=${announce.id})}"
+      th:object="${announce}"
+      method="post"
+      class="p-6 mx-auto max-w-3xl"
+      enctype="multipart/form-data">
+
+    <div class="grid gap-6 mb-6 md:grid-cols-2">
+        <div>
+            <label class="block mb-2 text-sm font-medium">Title </label>
+            <input type="text" th:field="*{title}"
+                   class="bg-gray-100 border border-gray-300 text-sm rounded-lg w-full p-2.5"
+                   placeholder="Title" required>
+        </div>
+        <div>
+            <label class="block mb-2 text-sm font-medium">Price </label>
+            <input type="number" th:field="*{price}"
+                   class="bg-gray-100 border border-gray-300 text-sm rounded-lg w-full p-2.5"
+                   placeholder="000.00"
+                   required>
+        </div>
+        <div>
+            <label class="block mb-2 text-sm font-medium">Type Price</label>
+            <select th:field="*{typePrice}"
+                    class="w-full p-2.5 bg-gray-100 border rounded-lg">
+                <option value="FIXE">Fixe</option>
+                <option value="NEGOCIABE">Négociable</option>
+            </select>
+        </div>
+        <div>
+            <label class="block mb-2 text-sm font-medium">Product Status</label>
+            <select th:field="*{status}"
+                    class="w-full p-2.5 bg-gray-100 border rounded-lg">
+                <option value="NEUF">Neuf</option>
+                <option value="OCCASION">Occasion</option>
+                <option value="BON_ETAT">Bon état</option>
+                <option value="TRES_BON_ETAT">Très bon état</option>
+            </select>
+        </div>
+        <div>
+            <label class="block mb-2 text-sm font-medium">Wilaya</label>
+            <input type="text" th:field="*{wilaya}"
+                   class="bg-gray-100 border border-gray-300 text-sm rounded-lg w-full p-2.5"
+                   required>
+        </div>
+        <div>
+            <label class="block mb-2 text-sm font-medium">Commune</label>
+            <input type="text" th:field="*{commune}"
+                   class="bg-gray-100 border border-gray-300 text-sm rounded-lg w-full p-2.5"
+                   required>
+        </div>
+        <div class="mb-6">
+            <label class="block mb-2 text-sm font-medium">Full Address</label>
+            <input type="text" th:field="*{fullAddress}"
+                   class="bg-gray-100 border border-gray-300 text-sm rounded-lg w-full p-2.5"
+                   placeholder="Full address">
+        </div>
+        <div>
+            <label class="block mb-2 text-sm font-medium">Sub Category</label>
+            <select name="subCategoryId"
+                    class="w-full p-2.5 bg-gray-100 border rounded-lg" required>
+                <option value="">-- Select --</option>
+
+                <option th:each="c : ${subCategory}"
+                        th:value="${c.subCategoryId}"
+                        th:text="${c.subName}"
+                        th:selected="${c.subCategoryId == announce.subCategory.subCategoryId}"
+                >
+                </option>
+            </select>
+        </div>
+
+
+        <div class="mb-6 md:col-span-2">
+            <label class="block mb-2 text-sm font-medium">Description</label>
+            <textarea th:field="*{description}"
+                      class="bg-gray-100 border border-gray-300 text-sm rounded-lg w-full p-2.5"
+                      rows="10"
+                      placeholder="Description ..."
+                      required></textarea>
+        </div>
+        <div class="mb-6 md:col-span-2" th:if="${!announce.images.isEmpty()}">
+            <label class="block mb-2 text-sm font-medium">Existing Images</label>
+            <div class="flex flex-wrap gap-4">
+                <div th:each="image : ${announce.images}" class="relative">
+                    <img th:src="${image.url}"
+                         alt="Image"
+                         class="w-32 h-32 object-cover rounded-lg border-2 border-gray-300">
+                </div>
+            </div>
+            <div class="mt-4">
+                <label class="flex items-center">
+                    <input type="checkbox"
+                           name="keepExistingImages"
+                           value="true"
+                           checked
+                           class="mr-2">
+                    <span class="text-sm">Keep existing images</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Nouvelles images -->
+        <div class="mb-6 md:col-span-2">
+            <label class="block mb-2 text-sm font-medium">Add New Images (Maximum 10)</label>
+            <input type="file"
+                   name="imageFiles"
+                   id="imageInput"
+                   multiple
+                   accept="image/*"
+                   class="bg-gray-100 border border-gray-300 text-sm rounded-lg w-full p-2.5">
+            <small class="text-gray-500">Select up to 10 new images (JPG, PNG, etc.)</small>
+            <p id="fileError" class="text-red-500 text-sm mt-2 hidden">Maximum 10 images allowed!</p>
+        </div>
+    </div>
+
+
+    <div class="flex justify-center">
+        <button type="submit"
+                class="px-5 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+            Update
+        </button>
+    </div>
+
+</form>
+<div th:insert="~{Auth/fragments/footer.html :: footer}"></div>
+</body>
+</html>

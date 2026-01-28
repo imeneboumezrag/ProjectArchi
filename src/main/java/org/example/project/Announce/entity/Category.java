@@ -21,5 +21,5 @@ public class Category {
     @NotBlank
     private String categoryName;
 
-    //subcatego
+
 }

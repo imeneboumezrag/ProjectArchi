@@ -45,20 +45,59 @@
 
 <!-- PRODUCTS GRID -->
 <section id="products" class="py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between mb-8">
-            <div>
-                <h2 class="text-2xl font-bold text-gray-900">Latest Products</h2>
-                <p class="text-gray-500 text-sm mt-1">Discover what's new</p>
+    <h1> Nos announces </h1>
+
+    <div class="flex gap-3 mb-6">
+    <a th:each="cat : ${categories}"
+       th:href="@{/ListAnn-Cat/{id}(id=${cat.categoryId})}"
+       th:text="${cat.categoryName}"
+       class="px-4 py-2 rounded bg-gray-200 hover:bg-blue-600 hover:text-white transition">
+    </a>
+</div>
+   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div th:each="announce : ${announces}" class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">
+            <div class="h-40 bg-gray-200 rounded-lg mb-4 flex items-center justify-center text-gray-400">
+                <img th:src="${#lists.isEmpty(announce.images) ? '/images/default.png' : announce.images.get(0).url}"
+                     th:alt="${announce.title}"
+                     class="max-h-full max-w-full object-cover"/>
             </div>
-            <a href="#" class="text-teal-600 hover:text-teal-700 font-medium text-sm">
-                View all <i class="fas fa-arrow-right ml-1"></i>
-            </a>
-        </div>
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            <!-- Product cards go here -->
+            <h3 th:text="${announce.title}" class="font-medium text-gray-800"></h3>
+            <p th:text="${announce.description}" class="text-gray-500 text-sm mt-1"></p>
+
+            <div class="mt-4 flex justify-end gap-2">
+                <a th:href="@{/announce/details/{id}(id=${announce.id})}"
+                   class="inline-flex items-center px-3 py-1.5 text-sm
+                      bg-blue-500 text-white rounded-lg
+                      hover:bg-blue-600 transition">
+                    <i class="fas fa-edit mr-1"></i>
+                    Show details
+                </a>
+                <div sec:authorize="isAuthenticated()">
+                    <button th:if="${announce.client.id != principalId}"
+                            type="button"
+                            th:attr="onclick='addFav(' + ${announce.id} + ')'"
+                            class="px-3 py-1.5 text-sm bg-red-500 text-white rounded-lg
+                       hover:bg-red-600 transition flex items-center gap-1">
+                        <i class="fas fa-heart"></i>
+                        Favorite
+                    </button>
+
+                </div>
+
+                <div sec:authorize="!isAuthenticated()">
+                    <a th:href="@{/login}"
+                       class="px-3 py-1.5 text-sm bg-gray-400 text-white rounded-lg
+                  hover:bg-gray-500 transition flex items-center gap-1">
+                        <i class="fas fa-heart"></i>
+                        Favorite
+                    </a>
+                </div>
+            </div>
+
         </div>
     </div>
+
+
 </section>
 
 <!-- INCLUDE FOOTER -->
@@ -74,6 +113,16 @@
         }
     });
 </script>
+<script th:inline="javascript">
+    function addFav(id) {
+        fetch('/favorites/' + id, {
+            method: 'POST'
+        }).then(() => {
+            alert('Added to favorites ❤️');
+        });
+    }
+</script>
+
 
 </body>
 </html>

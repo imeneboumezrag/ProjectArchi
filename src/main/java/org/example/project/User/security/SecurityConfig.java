@@ -51,7 +51,9 @@ public class SecurityConfig{
                                 "/js/**",
                                 "/images/**",
                                 "/error",
-                                   "/homepage"
+                                   "/homepage",
+                                "/ListAnn-Cat/**",
+                                "/announce/details/**"
                         ).permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/client/**").hasRole("CLIENT")

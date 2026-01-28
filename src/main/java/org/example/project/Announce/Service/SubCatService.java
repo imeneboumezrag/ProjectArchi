@@ -43,7 +43,7 @@ public class SubCatService {
     public List<SubCategory> findBySubCategoryName(String subCategoryName) {
         return subRep.findBySubName(subCategoryName);
     }
-    public List<SubCategory> findBySubCategoryId(Integer categoryId) {
+    public List<SubCategory> findByCategoryId(Integer categoryId) {
         return subRep.findByCategory_CategoryId(categoryId);
     }
 

@@ -5,6 +5,10 @@
     <nav  sec:authorize="!isAuthenticated()" class="bg-white shadow-sm sticky top-0 z-50 ">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
+                <button onclick="toggleSidebar()"
+                        class="ml-4 text-gray-600 hover:text-teal-600 text-xl">
+                    <i class="fas fa-bars"></i>
+                </button>
 
                 <!-- Logo -->
                 <div class="flex items-center">
@@ -16,14 +20,7 @@
                     </a>
                 </div>
 
-                <!-- Categories -->
-                <div class="hidden md:flex space-x-6">
-                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Electronics</a>
-                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Fashion</a>
-                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Home</a>
-                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Vehicles</a>
-                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Jobs</a>
-                </div>
+
 
                 <!-- Right Side -->
                 <div class="flex items-center space-x-4">
@@ -57,6 +54,10 @@
     <nav class="bg-white shadow-sm sticky top-0 z-50" sec:authorize="isAuthenticated()">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
+                <button onclick="toggleSidebar()"
+                        class="ml-4 text-gray-600 hover:text-teal-600 text-xl">
+                    <i class="fas fa-bars"></i>
+                </button>
 
                 <!-- Logo -->
                 <div class="flex items-center">
@@ -68,25 +69,67 @@
                     </a>
                 </div>
 
-                <!-- Categories -->
-                <div class="hidden md:flex space-x-6">
-                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Electronics</a>
-                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Fashion</a>
-                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Home</a>
-                    <a href="#" class="text-gray-700 hover:text-teal-600 font-medium text-sm">Vehicles</a>
-                </div>
-
-                <!-- Right Side -->
                 <div class="flex items-center space-x-6">
 
                     <button class="text-gray-600 hover:text-teal-600">
                         <i class="fas fa-search text-xl"></i>
                     </button>
 
-                    <a href="/cart" class="relative text-gray-600 hover:text-teal-600">
-                        <i class="fas fa-shopping-cart text-xl"></i>
-                        <span class="absolute -top-2 -right-2 bg-teal-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    <a href="/announce/new" class="flex items-center justify-center w-6 h-6 rounded-full
+                         bg-teal-600 text-white hover:bg-teal-700 transition">
+                        <i class="fas fa-plus text-lg"></i>
                     </a>
+                        <button onclick="toggleFavorites()"
+                                class="relative text-gray-600 hover:text-red-500">
+                            <i class="fas fa-heart text-xl"></i>
+
+                            <span th:if="${#lists.size(favorites) > 0}"
+                                  th:text="${#lists.size(favorites)}"
+                                  class="absolute -top-2 -right-2 bg-red-500 text-white
+                     text-xs w-5 h-5 rounded-full flex items-center justify-center">
+        </span>
+                        </button>
+
+                    <div id="favoritesDropdown"
+                         class="hidden absolute right-0 mt-2 w-72 bg-white rounded-xl shadow-lg border z-50">
+
+                        <div class="flex justify-between items-center p-3 border-b">
+                        <span class="font-semibold">My Favorites</span>
+                        <button type="button"
+                                onclick="document.getElementById('favoritesDropdown').classList.add('hidden')"
+                                class="text-gray-500 hover:text-gray-700 text-sm font-bold">
+                            ✕
+                        </button>
+                    </div>
+
+
+                        <div th:if="${#lists.isEmpty(favorites)}"
+                             class="p-3 text-sm text-gray-500">
+                            No favorites yet
+                        </div>
+
+                        <div th:each="fav : ${favorites}"
+                             th:id="'fav-' + ${fav.id}"
+                             class="flex items-center justify-between px-3 py-2 hover:bg-gray-50">
+
+                            <img th:src="@{${fav.images[0].url}}"
+                                 alt="Image"
+                                 class="w-10 h-10 rounded mr-3 object-cover"/>
+
+                            <a th:href="@{/announce/details/{id}(id=${fav.id})}"
+                               class="text-sm truncate">
+                                 <span th:text="${fav.title}"></span>
+                            </a>
+
+                            <button type="button"
+                                    th:attr="onclick='removeFav(' + ${fav.id} + ')'"
+                                    class="w-6 h-6 flex items-center justify-center bg-red-500 text-white text-xs rounded-full hover:bg-red-600 ml-2">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+
+
 
                     <a href="/messages" class="relative text-gray-600 hover:text-teal-600">
                         <i class="fas fa-envelope text-xl"></i>
@@ -124,6 +167,61 @@
             </div>
         </div>
     </nav>
+
+    <aside id="sidebar"
+           class="fixed top-0 left-0 w-64 h-full bg-white shadow-xl
+                  transform -translate-x-full transition-transform duration-300 z-50">
+
+        <div class="p-4 border-b flex justify-between items-center">
+            <span class="font-semibold text-lg">Categories</span>
+            <button onclick="toggleSidebar()" class="text-gray-500 hover:text-red-500">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <nav class="p-4 space-y-2">
+            <a th:each="cat : ${categories}"
+               th:href="@{/ListAnn-Cat/{id}(id=${cat.categoryId})}"
+               class="flex items-center px-3 py-2 rounded-lg
+              text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition">
+                <i class="fas fa-tag mr-3 text-sm"></i>
+                <span th:text="${cat.categoryName}"></span>
+            </a>
+        </nav>
+    </aside>
+
+    <div id="overlay"
+         onclick="toggleSidebar()"
+         class="fixed inset-0 bg-black bg-opacity-40 hidden z-40"></div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('overlay').classList.toggle('hidden');
+        }
+
+        function toggleDropdown() {
+            document.getElementById('dropdown').classList.toggle('hidden');
+        }
+    </script>
+<script>
+    function toggleFavorites() {
+        document.getElementById("favoritesDropdown")
+            .classList.toggle("hidden");
+    }
+</script>
+    <script>
+        function removeFav(id) {
+            fetch('/favorites/remove/' + id, {
+                method: 'POST'
+            }).then(() => {
+                document.getElementById('fav-' + id).remove();
+            });
+        }
+    </script>
+
+
+
 
 </div>
 

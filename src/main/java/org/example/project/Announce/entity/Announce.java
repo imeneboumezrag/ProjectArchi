@@ -75,7 +75,19 @@ public class Announce {
     private SubCategory subCategory;
     //image
     @OneToMany(mappedBy = "announce", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Image> images= new ArrayList<>();
+    private List<Image> images = new ArrayList<>();
+    public List<Image> getImages() {
+        return images;
+    }
+    public void addImage(Image image) {
+        images.add(image);
+        image.setAnnounce(this);
+    }
+    public void removeImage(Image image) {
+        images.remove(image);
+        image.setAnnounce(null);
+    }
+
 
 //statistique
     //option premium
