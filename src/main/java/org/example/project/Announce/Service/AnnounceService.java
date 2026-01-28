@@ -58,6 +58,10 @@ public Announce getById(int id){
     return annRep.findById(id)
             .orElseThrow(()-> new IllegalArgumentException("Announce not found."));
 }
+
+    public List<Announce> getALL(){
+        return annRep.findAll();
+    }
 @Transactional
 public Announce updateAnnounce(int id,
                                Announce Upannounce,
@@ -128,5 +132,15 @@ public List<Announce> getAnnouncesByCategory(Integer categoryId) {
     public List<Announce> findByStatus(String status){
         return annRep.findByStatus(status);
     }
-
+    public List<Announce> filterAnnounces(Long subCategoryId,
+                                          Double minPrice, Double maxPrice){
+        return annRep.filterAnnounces(subCategoryId, minPrice, maxPrice);
+    }
+    public List<Announce> search(String keyword){
+        if (keyword==null || keyword.isBlank()) return annRep.findAll();
+        return annRep.searchByTitle(keyword);
+    }
+    public void deleteById(Long id) {
+        annRep.deleteById(Math.toIntExact(id));
+    }
 }

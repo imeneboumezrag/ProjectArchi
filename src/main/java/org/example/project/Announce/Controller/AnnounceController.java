@@ -140,4 +140,22 @@ public class AnnounceController {
 
         return "removed";
     }
+    @GetMapping("announce/filter")
+    public String filterAnnounces( @RequestParam(required = false) Long subCategory,
+                                   @RequestParam(required = false) Double minPrice,
+                                   @RequestParam(required = false) Double maxPrice,
+                                   Model model){
+        List<Announce> announces = announceService.filterAnnounces(subCategory, minPrice, maxPrice);
+        model.addAttribute("announces", announces);
+        return "/Announce/Announces";
+
+    }
+    @GetMapping("/announce/search")
+    public String search(@RequestParam String keyword, Model model){
+        List<Announce> announces = announceService.search(keyword);
+        model.addAttribute("announces", announces);
+        model.addAttribute("keyword", keyword);
+        return "/Announce/Announces";
+    }
+
 }
