@@ -1,10 +1,10 @@
-package org.example.project.User.controller;
+package org.example.project.Messaging.Controller;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.example.project.User.entity.Message;
-import org.example.project.User.security.CustomUserDetails;
-import org.example.project.User.service.MessagingService;
+import org.example.project.Messaging.entity.Message;
+import org.example.project.Auth.security.CustomUserDetails;
+import org.example.project.Messaging.service.MessagingService;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.simp.SimpMessagingTemplate;

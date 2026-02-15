@@ -1,4 +1,4 @@
-package org.example.project.User.controller;
+package org.example.project.Messaging.Controller;
 
 
 import org.springframework.stereotype.Controller;

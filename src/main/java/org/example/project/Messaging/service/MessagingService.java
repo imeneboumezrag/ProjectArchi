@@ -1,12 +1,12 @@
-package org.example.project.User.service;
+package org.example.project.Messaging.service;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.example.project.User.entity.Conversation;
-import org.example.project.User.entity.Message;
+import org.example.project.Messaging.entity.Conversation;
+import org.example.project.Messaging.entity.Message;
 import org.example.project.User.entity.User;
-import org.example.project.User.repository.ConversationRepository;
-import org.example.project.User.repository.MessageRepository;
+import org.example.project.Messaging.repository.ConversationRepository;
+import org.example.project.Messaging.repository.MessageRepository;
 import org.example.project.User.repository.UserRepository;
 import org.springframework.stereotype.Service;
 

@@ -20,7 +20,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.security.Principal;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 @RequestMapping("/admin")
@@ -38,7 +41,6 @@ public class AdminController {
 
         List<Announce> announces = announceService.getALL();
         List<User> users = userRepository.findAll(); // directly from repository
-
         model.addAttribute("announces", announces);
         model.addAttribute("users", users);
 
@@ -64,6 +66,21 @@ public class AdminController {
         }
         return "redirect:/admin/dashboard";
     }
+    @GetMapping("/profile")
+    public String showAdminProfile(Model model, Principal principal){
+        String email = principal.getName();
+        Optional<User> optionalUser = userRepository.findByEmail(email);
+
+        if(optionalUser.isPresent()) {
+            User user = optionalUser.get();
+            String memberSince = user.getCreatedAt().format(DateTimeFormatter.ofPattern("MMMM yyyy"));
+            model.addAttribute("memberSince", memberSince);
+            model.addAttribute("user", user); // <-- use "user" everywhere
+        }
+
+        return "Auth/adminProfil"; // HTML uses "user" not "admin"
+    }
+
 
 
 }

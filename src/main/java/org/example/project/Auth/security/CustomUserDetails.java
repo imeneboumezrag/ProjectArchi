@@ -1,4 +1,4 @@
-package org.example.project.User.security;
+package org.example.project.Auth.security;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

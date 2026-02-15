@@ -1,6 +1,6 @@
-package org.example.project.User.repository;
+package org.example.project.Messaging.repository;
 
-import org.example.project.User.entity.Message;
+import org.example.project.Messaging.entity.Message;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

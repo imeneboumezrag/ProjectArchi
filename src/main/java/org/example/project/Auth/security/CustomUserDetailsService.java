@@ -1,4 +1,4 @@
-package org.example.project.User.security;
+package org.example.project.Auth.security;
 
 import org.example.project.User.entity.User;
 import org.springframework.transaction.annotation.Transactional;

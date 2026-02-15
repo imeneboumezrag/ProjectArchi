@@ -1,8 +1,9 @@
-package org.example.project.User.entity;
+package org.example.project.Messaging.entity;
 
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.example.project.User.entity.User;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;

@@ -1,10 +1,8 @@
 package org.example.project.commun.controller;
 
-import org.example.project.Announce.Service.AnnounceService;
-import org.example.project.User.repository.ClientRepository;
 import org.example.project.favorite.Service.SaveService;
 import org.example.project.Announce.entity.Announce;
-import org.example.project.User.security.CustomUserDetails;
+import org.example.project.Auth.security.CustomUserDetails;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.example.project.Announce.Service.CategoryService;
 import org.example.project.Announce.entity.Category;
