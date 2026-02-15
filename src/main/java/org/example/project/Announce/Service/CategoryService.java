@@ -24,16 +24,16 @@ public class CategoryService {
     public List<Category> findAll(){
         return catRep.findAll();
     }
-   public Category getByName(String name){
-       return catRep.findByCategoryName(name)
-               .orElseThrow(()->new RuntimeException("Category not found"));
-   }
-   public Category updateCategory(Integer id, Category cat) {
+    public Category getByName(String name){
+        return catRep.findByCategoryName(name)
+                .orElseThrow(()->new RuntimeException("Category not found"));
+    }
+    public Category updateCategory(Integer id, Category cat) {
         Category updateCat = getById(id);
         updateCat.setCategoryName(cat.getCategoryName());
         return catRep.save(updateCat);
-   }
-   public void deleteCategory(Integer id) {
+    }
+    public void deleteCategory(Integer id) {
         catRep.deleteById(id);
-   }
+    }
 }

@@ -33,14 +33,16 @@ public class CategoryController {
     @PostMapping("/category/NewCat")
     public String saveCategory(@ModelAttribute Category category) {
         categoryService.AddCat(category);
-        return "redirect:/dashbord";//
+        return "redirect:/admin/dashboard";
+
     }
 
     @PostMapping("/subCat/New")
     public String saveSubCategory(@ModelAttribute SubCategory subCategory,
                                   @RequestParam("category") Integer categoryId) {
         subCatService.AddSubCategory(subCategory, categoryId);
-        return "redirect:/dashbord";
+        return "redirect:/admin/dashboard";
+
     }
     @GetMapping("/ListAnn-Cat/{id}")
     public String showListCategory(@PathVariable Integer id,
