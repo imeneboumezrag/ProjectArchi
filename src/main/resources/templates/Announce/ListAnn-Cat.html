@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" >
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title th:text="${category.categoryName}"></title>
@@ -8,54 +9,150 @@
 </head>
 <body class="min-h-screen bg-slate-50">
 <div th:insert="~{Auth/fragments/navbar.html :: navbar}"></div>
-<h1 class="text-3xl font-bold mb-8"
-    th:text=" ${category.categoryName}">
+
+
+<h1 class="text-4xl font-extrabold mb-8 mt-8 text-center
+           bg-gradient-to-r from-blue-500 to-teal-500
+           bg-clip-text text-transparent uppercase"
+    th:text="${category.categoryName}">
 </h1>
-<div class="flex gap-3 mb-6">
+
+<div class="flex flex-wrap justify-center gap-3 mb-8">
+
     <a th:href="@{/ListAnn-Cat/{id}(id=${category.categoryId})}"
-       class="px-4 py-2 rounded bg-gray-300">
+       class="px-4 py-2 rounded-full bg-gray-300 text-gray-700 font-medium
+              hover:bg-blue-500 hover:text-white transition">
         All
     </a>
 
     <a th:each="sub : ${subCategories}"
        th:href="@{/ListAnn-Cat/{id}(id=${category.categoryId}, subId=${sub.subCategoryId})}"
        th:text="${sub.subName}"
-       th:classappend="${selectedSub == sub.subCategoryId} ? 'bg-blue-600 text-white' : 'bg-gray-200'"
-       class="px-4 py-2 rounded">
+       th:classappend="${selectedSub == sub.subCategoryId} ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'"
+       class="px-4 py-2 rounded-full font-medium
+              hover:bg-blue-500 hover:text-white transition">
     </a>
 </div>
+<section id="products2" class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
 
-<div class="mt-12">
-    <h2 class="text-2xl font-semibold text-slate-800 mb-6" > Annonces</h2>
-    <div th:if="${#lists.isEmpty(announces)}" class="text-gray-500">
-        Empty <a href="/create-annonce" class="text-blue-500">Create one here</a>.
-    </div>
-
-    <div th:if="${!#lists.isEmpty(announces)}" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Repeat this card for each annonce -->
-        <div th:each="announce : ${announces}" class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">
-            <div class="h-40 bg-gray-200 rounded-lg mb-4 flex items-center justify-center text-gray-400">
-                <img th:each="image : ${announce.images}"
-                     th:src="${image.url}"
-                     th:alt="${announce.title}"
-                     class="max-h-full max-w-full object-cover"/>
-            </div>
-            <h3  th:text="${announce.title}" class="font-medium text-gray-800"></h3>
-            <p th:text="${announce.description}" class="text-gray-500 text-sm mt-1"></p>
+        <h1 class="text-4xl font-extrabold mb-8
+           bg-gradient-to-r from-blue-500 to-teal-500
+           bg-clip-text text-transparent">
+            Announce
+        </h1>
 
 
-            <div class="mt-4 flex justify-end gap-2">
-                <a th:href="@{/announce/details/{id}(id=${announce.id})}"
-                   class="inline-flex items-center px-3 py-1.5 text-sm
-                          bg-blue-500 text-white rounded-lg
-                          hover:bg-blue-600 transition">
-                    <i class="fas fa-edit mr-1"></i>
-                    Show details
-                </a>
+        <!-- ANNOUNCES GRID -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
+            <!-- CARD -->
+            <div th:each="announce : ${announces}"
+                 class="bg-white rounded-2xl shadow-sm hover:shadow-xl
+                        transition overflow-hidden border">
+
+                <!-- IMAGE -->
+                <div class="h-40 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
+                    <img th:src="${#lists.isEmpty(announce.images) ? '/images/default.png' : announce.images.get(0).url}"
+                         th:alt="${announce.title}"
+                         class="max-h-full max-w-full object-cover"/>
+                </div>
+
+
+                <!-- CONTENT -->
+                <div class="p-4">
+                    <h3 th:text="${announce.title}"
+                        class="font-semibold text-gray-800 text-lg truncate"></h3>
+
+                    <p th:text="${announce.description}"
+                       class="text-gray-500 text-sm mt-1 line-clamp-2"></p>
+
+
+                    <div class="mt-4 flex items-center justify-between">
+
+                        <!-- LEFT BUTTONS -->
+                        <div class="flex gap-2">
+                            <a th:href="@{/announce/details/{id}(id=${announce.id})}"
+                               class="inline-flex items-center  justify-center
+                              w-45 px-6 py-2.5 text-sm font-medium
+                                      bg-blue-500 text-white rounded-lg
+                                      hover:bg-blue-600 transition">
+                                <i class="fas fa-eye mr-1"></i>
+                                Details
+                            </a>
+                            <div sec:authorize="isAuthenticated()">
+
+                                <a th:if="${announce.client.id != principalId}"
+                                   th:onclick="'startConversation(' + ${announce.client.id} + ')'"
+                                   class="inline-flex items-center justify-center px-6 py-2.5 text-sm font-medium bg-green-500 text-white rounded-lg hover:bg-green-600 transition">
+                                    <i class="fas fa-message mr-1"></i>
+                                    Contact
+                                </a>
+
+                            </div>
+                            <div sec:authorize="!isAuthenticated()">
+
+                                <a th:href="@{/login}"
+                                   class="inline-flex items-center justify-center
+                                    px-6 py-2.5 text-sm font-medium
+                                     bg-green-500 text-white rounded-lg
+                                     hover:bg-green-600 transition">
+                                    <i class="fas fa-message mr-1"></i>
+                                    Contact
+                                </a>
+                            </div>
+                        </div>
+                        <div sec:authorize="isAuthenticated()">
+                            <button th:if="${announce.client.id != principalId}"
+                                    type="button"
+                                    th:attr="onclick='addFav(' + ${announce.id} + ')'"
+                                    class="inline-flex items-center justify-center
+                   px-6 py-2.5 text-sm font-medium
+                   bg-red-500 text-white rounded-lg
+                   hover:bg-red-600 transition">
+                                <i class="fas fa-heart mr-1"></i>
+                                Favorite
+                            </button>
+                        </div>
+                        <div sec:authorize="!isAuthenticated()">
+                            <a th:href="@{/login}"
+                               class="inline-flex items-center justify-center
+                                      px-6 py-2.5 text-sm font-medium
+                                      bg-gray-400 text-white rounded-lg
+                                      hover:bg-gray-500 transition">
+                                 <i class="fas fa-heart mr-1"></i>
+                                Favorite
+                            </a>
+                        </div>
+
+
+                    </div>
+                </div>
             </div>
         </div>
-</div>
     </div>
+</section>
+<script th:inline="javascript">
+    function addFav(id) {
+        fetch('/favorites/' + id, {
+            method: 'POST'
+        }).then(() => {
+            alert('Added to favorites ❤️');
+        });
+    }
+
+    function startConversation(userId) {
+        fetch('/api/messages/start/' + userId, {
+            method: 'POST'
+        })
+            .then(response => response.json())
+            .then(conversationId => {
+                window.location.href = '/messages?conversationId=' + conversationId;
+            })
+            .catch(error => console.error('Error starting conversation:', error));
+    }
+</script>
+
+
 </body>
 </html>

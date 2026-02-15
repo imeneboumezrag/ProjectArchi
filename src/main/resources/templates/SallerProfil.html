@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <title>Saller Profil</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="min-h-screen bg-slate-50">
 
@@ -13,6 +14,7 @@
 
 <main class="max-w-4xl mx-auto px-4 py-12">
 
+    <!-- PROFIL INFO -->
     <div class="bg-white rounded-2xl p-8 shadow-md shadow-slate-200/60 ring-1 ring-slate-100">
 
         <div class="flex flex-col md:flex-row gap-10 md:items-start items-center">
@@ -32,13 +34,22 @@
                     Member since <span th:text="${memberSince}">…</span>
                 </p>
 
-                <!-- Contact button -->
+                <!-- BOUTON CONTACT -->
                 <div class="flex gap-4 mt-6 flex-wrap">
-                    <a
-                       class="px-5 py-3 rounded-xl bg-gradient-to-r from-teal-400 to-blue-400
-                              text-white font-medium shadow hover:opacity-90 transition">
-                        Contact
-                    </a>
+                    <div sec:authorize="isAuthenticated()">
+                        <a th:onclick="'startConversation(' + ${user.id} + ')'"
+                           class="px-6 py-3 rounded-lg bg-gradient-to-r from-teal-400 to-blue-400
+                                  text-white font-medium shadow hover:opacity-90 transition">
+                            Contact
+                        </a>
+                    </div>
+                    <div sec:authorize="!isAuthenticated()">
+                        <a th:href="@{/login}"
+                           class="px-6 py-3 rounded-lg bg-gradient-to-r from-teal-400 to-blue-400
+                                  text-white font-medium shadow hover:opacity-90 transition">
+                            Contact
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -46,11 +57,9 @@
         <div class="my-10 border-t border-slate-200"></div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-
             <div>
                 <p class="text-sm text-slate-500">Email</p>
-                <p class="font-medium text-slate-700 mt-1"
-                   th:text="${user.email}">example@email.com</p>
+                <p class="font-medium text-slate-700 mt-1" th:text="${user.email}">example@email.com</p>
             </div>
 
             <div>
@@ -64,64 +73,79 @@
                 <p class="font-medium text-slate-700 mt-1"
                    th:text="${user.wilaya != null} ? ${user.wilaya} : 'N/A'">Algiers</p>
             </div>
-
         </div>
     </div>
 
-    <!-- USER ANNOUNCES SECTION -->
+
     <div class="mt-12">
         <h2 class="text-2xl font-semibold text-slate-800 mb-6">Annonces by <span th:text="${user.userName}">User Name</span></h2>
+
         <div th:if="${#lists.isEmpty(announces)}" class="text-gray-500">
             This user has no annonces yet.
         </div>
 
         <div th:if="${!#lists.isEmpty(announces)}" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Repeat this card for each annonce -->
-            <div th:each="announce : ${announces}" class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">
-                <div class="h-40 bg-gray-200 rounded-lg mb-4 flex items-center justify-center text-gray-400">
+            <!-- CARD -->
+            <div th:each="announce : ${announces}"
+                 class="bg-white p-4 rounded-2xl shadow hover:shadow-lg transition border">
+
+                <!-- IMAGE -->
+                <div class="h-40 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
                     <img th:each="image : ${announce.images}"
                          th:src="${image.url}"
                          th:alt="${announce.title}"
                          class="max-h-full max-w-full object-cover"/>
                 </div>
-                <h3 th:text="${announce.title}" class="font-medium text-gray-800"></h3>
-                <p th:text="${announce.description}" class="text-gray-500 text-sm mt-1"></p>
 
-                <div class="mt-4 flex justify-end gap-2">
+                <!-- TITLE & DESCRIPTION -->
+                <h3 th:text="${announce.title}" class="font-medium text-gray-800 text-lg truncate"></h3>
+                <p th:text="${announce.description}" class="text-gray-500 text-sm mt-1 line-clamp-2"></p>
+
+                <!-- ACTIONS -->
+                <div class="mt-4 flex justify-between items-center gap-2">
+
+
+                    <a th:href="@{/announce/details/{id}(id=${announce.id})}"
+                       class="inline-flex items-center justify-center
+                              px-6 py-2.5 text-sm font-medium
+                              bg-blue-500 text-white rounded-lg
+                              hover:bg-blue-600 transition">
+                        <i class="fas fa-eye mr-1"></i>
+                        Details
+                    </a>
+
+
                     <div sec:authorize="isAuthenticated()">
                         <button th:if="${announce.client.id != principalId}"
                                 type="button"
                                 th:attr="onclick='addFav(' + ${announce.id} + ')'"
-                                class="px-3 py-1.5 text-sm bg-red-500 text-white rounded-lg
-                       hover:bg-red-600 transition flex items-center gap-1">
-                            <i class="fas fa-heart"></i>
+                                class="inline-flex items-center justify-center
+                                       px-6 py-2.5 text-sm font-medium
+                                       bg-red-500 text-white rounded-lg
+                                       hover:bg-red-600 transition">
+                            <i class="fas fa-heart mr-1"></i>
                             Favorite
                         </button>
-
                     </div>
-
                     <div sec:authorize="!isAuthenticated()">
                         <a th:href="@{/login}"
-                           class="px-3 py-1.5 text-sm bg-gray-400 text-white rounded-lg
-                  hover:bg-gray-500 transition flex items-center gap-1">
-                            <i class="fas fa-heart"></i>
+                           class="inline-flex items-center justify-center
+                                  px-6 py-2.5 text-sm font-medium
+                                  bg-gray-400 text-white rounded-lg
+                                  hover:bg-gray-500 transition">
+                            <i class="fas fa-heart mr-1"></i>
                             Favorite
                         </a>
                     </div>
-                    <a th:href="@{/announce/details/{id}(id=${announce.id})}"
-                       class="inline-flex items-center px-3 py-1.5 text-sm
-                          bg-blue-500 text-white rounded-lg
-                          hover:bg-blue-600 transition">
-                        <i class="fas fa-eye mr-1"></i>
-                        Show details
-                    </a>
                 </div>
             </div>
         </div>
     </div>
 
 </main>
+
 <div th:insert="~{Auth/fragments/footer.html :: footer}"></div>
+
 <script th:inline="javascript">
     function addFav(id) {
         fetch('/favorites/' + id, {
@@ -130,6 +154,18 @@
             alert('Added to favorites ❤️');
         });
     }
+
+    function startConversation(userId) {
+        fetch('/api/messages/start/' + userId, {
+            method: 'POST'
+        })
+            .then(response => response.json())
+            .then(conversationId => {
+                window.location.href = '/messages?conversationId=' + conversationId;
+            })
+            .catch(error => console.error('Error starting conversation:', error));
+    }
 </script>
+
 </body>
 </html>
