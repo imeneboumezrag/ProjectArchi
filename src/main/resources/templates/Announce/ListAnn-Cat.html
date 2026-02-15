@@ -83,29 +83,25 @@
                             <div sec:authorize="isAuthenticated()">
 
                                 <a th:if="${announce.client.id != principalId}"
-                                   th:href="@{/contact/{id}(id=${announce.id})}"
-                                   class="inline-flex items-center justify-center
-                      px-6 py-2.5 text-sm font-medium
-                      bg-green-500 text-white rounded-lg
-                      hover:bg-green-600 transition">
+                                   th:onclick="'startConversation(' + ${announce.client.id} + ')'"
+                                   class="inline-flex items-center justify-center px-6 py-2.5 text-sm font-medium bg-green-500 text-white rounded-lg hover:bg-green-600 transition">
                                     <i class="fas fa-message mr-1"></i>
                                     Contact
                                 </a>
+
                             </div>
                             <div sec:authorize="!isAuthenticated()">
 
                                 <a th:href="@{/login}"
                                    class="inline-flex items-center justify-center
-                      px-6 py-2.5 text-sm font-medium
-                      bg-green-500 text-white rounded-lg
-                      hover:bg-green-600 transition">
+                                    px-6 py-2.5 text-sm font-medium
+                                     bg-green-500 text-white rounded-lg
+                                     hover:bg-green-600 transition">
                                     <i class="fas fa-message mr-1"></i>
                                     Contact
                                 </a>
                             </div>
                         </div>
-
-                        <!-- FAVORITE -->
                         <div sec:authorize="isAuthenticated()">
                             <button th:if="${announce.client.id != principalId}"
                                     type="button"
@@ -121,10 +117,10 @@
                         <div sec:authorize="!isAuthenticated()">
                             <a th:href="@{/login}"
                                class="inline-flex items-center justify-center
-              px-6 py-2.5 text-sm font-medium
-              bg-gray-400 text-white rounded-lg
-              hover:bg-gray-500 transition">
-                                <i class="fas fa-heart mr-1"></i>
+                                      px-6 py-2.5 text-sm font-medium
+                                      bg-gray-400 text-white rounded-lg
+                                      hover:bg-gray-500 transition">
+                                 <i class="fas fa-heart mr-1"></i>
                                 Favorite
                             </a>
                         </div>
@@ -136,7 +132,26 @@
         </div>
     </div>
 </section>
+<script th:inline="javascript">
+    function addFav(id) {
+        fetch('/favorites/' + id, {
+            method: 'POST'
+        }).then(() => {
+            alert('Added to favorites ❤️');
+        });
+    }
 
+    function startConversation(userId) {
+        fetch('/api/messages/start/' + userId, {
+            method: 'POST'
+        })
+            .then(response => response.json())
+            .then(conversationId => {
+                window.location.href = '/messages?conversationId=' + conversationId;
+            })
+            .catch(error => console.error('Error starting conversation:', error));
+    }
+</script>
 
 
 </body>

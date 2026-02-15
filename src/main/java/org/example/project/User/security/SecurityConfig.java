@@ -53,7 +53,8 @@ public class SecurityConfig{
                                 "/error",
                                    "/homepage",
                                 "/ListAnn-Cat/**",
-                                "/announce/details/**"
+                                "/announce/details/**",
+                                "/user/**"
                         ).permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/client/**").hasRole("CLIENT")

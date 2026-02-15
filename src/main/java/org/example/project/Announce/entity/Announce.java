@@ -89,8 +89,7 @@ public class Announce {
     }
 
 
-//statistique
-    //option premium
+
 }
 enum TypePrice {
     FIXE,

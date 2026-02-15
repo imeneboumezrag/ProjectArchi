@@ -107,7 +107,7 @@
                             <div sec:authorize="isAuthenticated()">
 
                                 <a th:if="${announce.client.id != principalId}"
-                                   th:href="@{/contact/{id}(id=${announce.id})}"
+                                   th:onclick="'startConversation(' + ${announce.client.id} + ')'"
                                    class="inline-flex items-center justify-center
                       px-6 py-2.5 text-sm font-medium
                       bg-green-500 text-white rounded-lg
@@ -182,6 +182,18 @@
         }).then(() => {
             alert('Added to favorites ❤️');
         });
+    }
+
+
+    function startConversation(userId) {
+        fetch('/api/messages/start/' + userId, {
+            method: 'POST'
+        })
+            .then(response => response.json())
+            .then(conversationId => {
+                window.location.href = '/messages?conversationId=' + conversationId;
+            })
+            .catch(error => console.error('Error starting conversation:', error));
     }
 </script>
 
