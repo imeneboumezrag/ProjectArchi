@@ -111,9 +111,7 @@ public List<Announce> getAnnouncesByUserId(Long clientId) {
         return annRep.findByClientId(clientId);
     }
 
-    public List<Announce> getByWilaya(String wilaya) {
-        return annRep.findByWilaya(wilaya);
-    }
+
     public List<Announce> getBySubCategory(Integer subCategoryId) {
         return annRep.findBySubCategory_SubCategoryId(subCategoryId);
     }
@@ -122,19 +120,16 @@ public List<Announce> getAnnouncesByCategory(Integer categoryId) {
     return annRep.findBySubCategory_Category_CategoryId(categoryId);
 }
 
-    public List<Announce> searchByTitle(String keyword) {
-        return annRep.findByTitleContaining(keyword);
-    }
-
     public List<Announce> getLatest() {
     return annRep.findAllByOrderByCreationDateDesc();
     }
-    public List<Announce> findByStatus(String status){
-        return annRep.findByStatus(status);
-    }
-    public List<Announce> filterAnnounces(Long subCategoryId,
-                                          Double minPrice, Double maxPrice){
-        return annRep.filterAnnounces(subCategoryId, minPrice, maxPrice);
+
+    public List<Announce> filterAnnounces(
+            Integer categoryId,
+            Integer subId,
+            Double minPrice,
+            Double maxPrice){
+        return annRep.filterAnnounces( categoryId, subId,minPrice, maxPrice);
     }
     public List<Announce> search(String keyword){
         if (keyword==null || keyword.isBlank()) return annRep.findAll();

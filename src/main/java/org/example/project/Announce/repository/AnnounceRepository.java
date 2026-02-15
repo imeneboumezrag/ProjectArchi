@@ -20,14 +20,17 @@ List<Announce> findByClientId(Long clientId);
     @Query("""
 
             SELECT a FROM Announce a 
-        WHERE (:subCategoryId IS NULL OR a.subCategory.subCategoryId =: subCategoryId)
-        AND (:minPrice IS NULL OR a.price>= :minPrice)
-        AND (:maxPrice IS NULL OR a.price>= :maxPrice)
-
-        """)
-    List<Announce> filterAnnounces(@Param("subCategoryId") Long subCategoryId,
-                                   @Param("minPrice") Double minPrice,
-                                   @Param("maxPrice") Double maxPrice);
+            WHERE
+        a.subCategory.category.categoryId = :categoryId
+               AND (:subId IS NULL OR a.subCategory.subCategoryId = :subId)
+               AND (:minPrice IS NULL OR a.price >= :minPrice)
+               AND (:maxPrice IS NULL OR a.price <= :maxPrice)
+               """)
+    List<Announce> filterAnnounces(
+            @Param("categoryId") Integer categoryId,
+            @Param("subId") Integer subId,
+            @Param("minPrice") Double minPrice,
+            @Param("maxPrice") Double maxPrice);
     @Query("SELECT a FROM Announce a WHERE LOWER(a.title) LIKE LOWER(CONCAT('%', :keyword, '%'))")
     List<Announce> searchByTitle(@Param("keyword") String keyword);
 

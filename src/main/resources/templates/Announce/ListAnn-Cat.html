@@ -20,18 +20,48 @@
 <div class="flex flex-wrap justify-center gap-3 mb-8">
 
     <a th:href="@{/ListAnn-Cat/{id}(id=${category.categoryId})}"
+       th:classappend="${selectedSub == null} ? 'bg-blue-600 text-white' : 'bg-gray-300 text-gray-700'"
        class="px-4 py-2 rounded-full bg-gray-300 text-gray-700 font-medium
               hover:bg-blue-500 hover:text-white transition">
         All
     </a>
 
     <a th:each="sub : ${subCategories}"
-       th:href="@{/ListAnn-Cat/{id}(id=${category.categoryId}, subId=${sub.subCategoryId})}"
+       th:href="@{/ListAnn-Cat/{id}(id=${category.categoryId}, subId=${sub.subCategoryId}, minPrice=${minPrice}, maxPrice=${maxPrice})}"
        th:text="${sub.subName}"
        th:classappend="${selectedSub == sub.subCategoryId} ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'"
        class="px-4 py-2 rounded-full font-medium
-              hover:bg-blue-500 hover:text-white transition">
+          hover:bg-blue-500 hover:text-white transition">
     </a>
+
+</div>
+
+<div class="bg-white p-4 rounded-lg shadow mb-6">
+    <form method="get"
+          th:action="@{/ListAnn-Cat/{id}(id=${category.categoryId})}"
+          class="flex flex-wrap gap-4 justify-center items-center">
+        <input type="hidden"
+               name="subId"
+               th:value="${selectedSub}">
+
+        <!-- Min price -->
+        <input type="number"
+               name="minPrice"
+               placeholder="Min price"
+               th:value="${minPrice}"
+               class="border rounded px-3 py-2 w-full sm:w-48 md:w-56">
+
+        <input type="number"
+               name="maxPrice"
+               placeholder="Max price"
+               th:value="${maxPrice}"
+               class="border rounded px-3 py-2 w-full sm:w-48 md:w-56">
+
+        <button type="submit"
+                class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+            Filter
+        </button>
+    </form>
 </div>
 <section id="products2" class="py-12 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4">
@@ -64,8 +94,8 @@
                     <h3 th:text="${announce.title}"
                         class="font-semibold text-gray-800 text-lg truncate"></h3>
 
-                    <p th:text="${announce.description}"
-                       class="text-gray-500 text-sm mt-1 line-clamp-2"></p>
+                    <p th:text="${announce.price}"
+                       class="text-gray-800 text-lg mt-1 line-clamp-2"></p>
 
 
                     <div class="mt-4 flex items-center justify-between">

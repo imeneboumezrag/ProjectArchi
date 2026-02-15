@@ -45,27 +45,34 @@ public class CategoryController {
     @GetMapping("/ListAnn-Cat/{id}")
     public String showListCategory(@PathVariable Integer id,
                                    @RequestParam(required = false) Integer subId,
+                                   @RequestParam(required = false) Double minPrice,
+                                   @RequestParam(required = false) Double maxPrice,
                                    Model model)  {
 
         Category category = categoryService.getById(id) ;
         List<SubCategory> subCategories = subCatService.findByCategoryId(id);
-        List<Announce> announces ;
-
-        if (subId != null) {
-            announces = announceService.getBySubCategory(subId);
-        } else {
-            announces = announceService.getAnnouncesByCategory(id);
-        }
+        List<Announce> announces = announceService
+                .filterAnnounces(id, subId, minPrice, maxPrice);
 
         model.addAttribute("category", category);
         model.addAttribute("subCategories", subCategories);
         model.addAttribute("announces", announces);
         model.addAttribute("selectedSub", subId);
-
+        model.addAttribute("minPrice", minPrice);
+        model.addAttribute("maxPrice", maxPrice);
 
         return "/Announce/ListAnn-Cat";
     }
 
+
+
+    @GetMapping("/ListAnn-Cat/{id}/search")
+    public String search(@RequestParam String keyword, Model model){
+        List<Announce> announces = announceService.search(keyword);
+        model.addAttribute("announces", announces);
+        model.addAttribute("keyword", keyword);
+        return "/Announce/ListAnn-Cat";
+    }
 
     }
 
