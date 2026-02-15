@@ -1,15 +1,14 @@
-package org.example.project.User.controller;
+package org.example.project.Auth.controller;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.project.Announce.Service.AnnounceService;
 import org.example.project.Announce.entity.Announce;
-import org.example.project.Announce.repository.AnnounceRepository;
 import org.example.project.User.entity.Admin;
 import org.example.project.User.entity.Client;
 import org.example.project.User.repository.ClientRepository;
 import org.example.project.User.repository.UserRepository;
-import org.example.project.User.service.AuthentificationService;
+import org.example.project.Auth.service.AuthentificationService;
 import org.example.project.User.service.UpdateProfil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;

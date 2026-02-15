@@ -1,6 +1,7 @@
-package org.example.project.User.security;
+package org.example.project.Config;
 
 import lombok.RequiredArgsConstructor;
+import org.example.project.Auth.security.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;

@@ -1,10 +1,10 @@
-package org.example.project.User.controller;
+package org.example.project.Messaging.Controller;
 
 import lombok.RequiredArgsConstructor;
-import org.example.project.User.entity.Conversation;
-import org.example.project.User.entity.Message;
-import org.example.project.User.security.CustomUserDetails;
-import org.example.project.User.service.MessagingService;
+import org.example.project.Messaging.entity.Conversation;
+import org.example.project.Messaging.entity.Message;
+import org.example.project.Auth.security.CustomUserDetails;
+import org.example.project.Messaging.service.MessagingService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;

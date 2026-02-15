@@ -2,12 +2,11 @@ package org.example.project.Announce.Controller;
 
 import lombok.RequiredArgsConstructor;
 import org.example.project.Announce.Service.AnnounceService;
-import org.example.project.User.entity.Client;
 import org.example.project.favorite.Service.SaveService;
 import org.example.project.Announce.Service.SubCatService;
 import org.example.project.Announce.entity.Announce;
 import org.example.project.User.entity.User;
-import org.example.project.User.security.CustomUserDetails;
+import org.example.project.Auth.security.CustomUserDetails;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
@@ -16,7 +15,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.security.Principal;
 import java.util.List;
 
 @Controller

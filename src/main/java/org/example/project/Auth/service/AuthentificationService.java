@@ -1,4 +1,4 @@
-package org.example.project.User.service;
+package org.example.project.Auth.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

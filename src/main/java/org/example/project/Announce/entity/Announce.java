@@ -28,6 +28,7 @@ indexes = {
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+
 public class Announce {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
